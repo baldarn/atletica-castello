@@ -1,0 +1,34 @@
+{{- /* Pagina "I nostri sport": presentazione e una scheda per sezione. Le sezioni con "esterno" portano direttamente al loro sito. */ -}}
+{{ define "main" }}
+{{ if .Site.Params.list.showHero | default false }}{{ partial (print "partials/hero/" .Site.Params.list.heroStyle ".html") . }}{{ end }}
+<header>
+  <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+</header>
+<section class="prose mt-4 max-w-full dark:prose-invert">
+  <div class="max-w-prose">{{ .Content }}</div>
+  <div class="ac-g not-prose">
+    <div class="ac-cards">
+      {{- range .Pages.ByWeight }}
+      {{- $href := .Params.esterno | default .RelPermalink -}}
+      {{- $ext := .Params.esterno -}}
+      {{- $img := .Resources.GetMatch "featured*" -}}
+      <article class="ac-card">
+        <a class="ac-card-img" href="{{ $href }}" {{ if $ext }}target="_blank" rel="noopener"{{ end }} aria-label="{{ .Title }}">
+          {{- if $img }}{{ $r := $img.Fill "640x400 webp Center q75" }}<img src="{{ $r.RelPermalink }}" alt="{{ .Title }}" loading="lazy" class="nozoom">
+          {{- else }}<span class="ac-ph">{{ .Params.emoji | default (substr .Title 0 1) }}</span>{{ end }}
+          {{- if $ext }}<span class="ac-ext">{{ .Params.esternoLabel | default "sito esterno" }} {{ partial "icon.html" "arrow-up-right" }}</span>{{ end }}
+        </a>
+        <div class="ac-card-body">
+          <h3><a href="{{ $href }}" {{ if $ext }}target="_blank" rel="noopener"{{ end }}>{{ .Title }}{{ if $ext }} ↗{{ end }}</a></h3>
+          <p>{{ .Summary | plainify | truncate 140 }}</p>
+          <div class="ac-card-foot">
+            {{- if .Params.sezioni }}{{ range .Params.sezioni }}{{ range .referenti }}{{ partial "ac/referente.html" . }}{{ end }}{{ partial "ac/social.html" .social }}{{ end }}
+            {{- else }}{{ range .Params.referenti }}{{ partial "ac/referente.html" . }}{{ end }}{{ partial "ac/social.html" .Params.social }}{{ end }}
+          </div>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

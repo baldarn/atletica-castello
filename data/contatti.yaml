@@ -1,0 +1,39 @@
+# Contatti generali mostrati in home e in fondo alle pagine.
+# Per cambiare un numero o un link basta modificare questo file.
+
+servizi:
+  etichetta: "Prenotazioni e servizi"
+  dettaglio: "Feste, tendostrutture, campo da calcio, informazioni"
+  tel: "353 493 7251"
+  whatsapp: true
+
+bar:
+  etichetta: "Bar Oasi dei Golosi"
+  dettaglio: "Aperitivi, merende, prenotazioni al bar"
+  tel: "393 546 4718"
+  whatsapp: false
+
+email: "info@atleticacastello.it"
+
+community:
+  titolo: "Entra nella Community WhatsApp"
+  testo: "Tutte le novità dell'Atletica Castello direttamente sul telefono: eventi, feste, aperture del giardino e notizie da tutte le sezioni sportive."
+  url: "https://chat.whatsapp.com/JludabOY67rA7c75sB0ihI"
+
+# Canali social generali (le sezioni sportive hanno i loro nella pagina Sport).
+social:
+  - nome: "Sede e giardino"
+    icona: instagram
+    url: "https://www.instagram.com/atleticacastellochannel/"
+  - nome: "Sede e giardino"
+    icona: facebook
+    url: "https://www.facebook.com/profile.php?id=61567972485739"
+  - nome: "Atletica Castello Biancoverde"
+    icona: instagram
+    url: "https://www.instagram.com/atleticacastello.biancoverde/"
+  # - nome: "Bar Oasi dei Golosi"
+  #   icona: instagram
+  #   url: ""
+
+indirizzo: "Via Reginaldo Giuliani 518, 50141 Firenze"
+maps: "https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze"

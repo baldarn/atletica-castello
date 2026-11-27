@@ -1,0 +1,9 @@
+{{- /* Riquadro "Contatti" di una pagina sport: legge referenti e social dal front matter della pagina. */ -}}
+{{- $p := .Page -}}
+<div class="ac-g not-prose">
+  <div class="ac-box">
+    <h3>{{ .Get "titolo" | default "Contatti" }}</h3>
+    {{- range $p.Params.referenti }}{{ partial "ac/referente.html" . }}{{ end }}
+    {{- partial "ac/social.html" $p.Params.social }}
+  </div>
+</div>

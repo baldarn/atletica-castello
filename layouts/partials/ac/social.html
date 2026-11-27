@@ -1,0 +1,8 @@
+{{- /* Elenco di chip social. Riceve una lista di mappe con icona, url, nome. */ -}}
+{{- with . }}
+<span class="ac-social">
+  {{- range . }}
+  <a class="ac-chip ac-{{ .icona }}" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" .icona }}<span>{{ .nome }}</span></a>
+  {{- end }}
+</span>
+{{- end }}

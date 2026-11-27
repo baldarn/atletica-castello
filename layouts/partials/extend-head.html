@@ -1,0 +1,105 @@
+{{- /* Stili del sito Atletica Castello (biancoverde). I colori arrivano dal tema: --color-primary-*. */ -}}
+<style>
+.ac-g{--g:rgba(var(--color-primary-700),1);--g-soft:rgba(var(--color-primary-100),1);--g-line:rgba(var(--color-primary-200),1);--ink:rgba(var(--color-neutral-900),1);--mute:rgba(var(--color-neutral-600),1);--card:#fff}
+.dark .ac-g{--g:rgba(var(--color-primary-400),1);--g-soft:rgba(var(--color-primary-900),.55);--g-line:rgba(var(--color-primary-800),1);--ink:rgba(var(--color-neutral-100),1);--mute:rgba(var(--color-neutral-400),1);--card:rgba(var(--color-neutral-800),1)}
+.ac-g{color:var(--ink)}
+.prose .ac-g a{text-decoration:none}
+.ac-g .icon{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em}
+.ac-g .icon svg{width:100%;height:100%;fill:currentColor}
+
+.ac-chip{display:inline-flex;align-items:center;gap:.4em;padding:.35em .75em;border-radius:999px;border:1px solid var(--g-line);background:var(--card);color:var(--g)!important;font-weight:600;font-size:.92rem;white-space:nowrap;line-height:1.3}
+.ac-chip:hover{background:var(--g-soft)}
+.ac-wa{color:#128c4a!important}
+.dark .ac-wa{color:#4ade80!important}
+.ac-instagram{color:#c1356b!important}
+.ac-facebook{color:#1868d6!important}
+.dark .ac-instagram{color:#f472b6!important}
+.dark .ac-facebook{color:#60a5fa!important}
+.ac-social,.ac-ref{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.ac-ref-nome{width:100%;font-size:.85rem;color:var(--mute);font-weight:600}
+
+/* Menu: voci su una riga */
+#site-header nav a,#site-header nav p,header nav a p{white-space:nowrap}
+.ac-h2{display:flex;align-items:center;gap:.5rem}
+.ac-h2 .icon{width:1.1em;height:1.1em}
+.ac-h2 .icon svg{width:100%;height:100%}
+
+/* Home */
+.ac-hero{position:relative;border-radius:1rem;overflow:hidden;margin:0 0 1.5rem;min-height:240px;display:flex;align-items:flex-end}
+.ac-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0!important}
+.ac-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(5,40,20,.82))}
+.ac-hero div{position:relative;z-index:1;padding:1.4rem 1.5rem;color:#fff}
+.ac-hero h2{color:#fff!important;margin:0!important;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1}
+.ac-hero p{margin:.3rem 0 0!important;color:#e7f7ec}
+.ac-call{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0}
+.ac-call a{display:flex;flex-direction:column;gap:.15rem;padding:1rem 1.1rem;border-radius:.9rem;background:var(--g);color:#fff!important}
+.ac-call a:nth-child(2){background:var(--card);color:var(--g)!important;box-shadow:inset 0 0 0 2px var(--g)}
+.ac-call b{font-size:1.05rem}
+.ac-call strong{font-size:clamp(1.35rem,3.4vw,1.75rem);letter-spacing:.01em;white-space:nowrap;display:flex;align-items:center;gap:.4rem}
+.ac-call small{opacity:.85;font-size:.85rem}
+.ac-community{display:flex;gap:1rem;align-items:center;padding:1.1rem 1.2rem;border-radius:.9rem;background:#e8f8ee;border:2px solid #25d366;margin:1rem 0}
+.dark .ac-community{background:rgba(37,211,102,.12)}
+.ac-community .ac-cw{flex:none;width:3rem;height:3rem;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.5rem}
+.ac-community b{display:block;font-size:1.1rem}
+.ac-community p{margin:.15rem 0 .55rem!important;font-size:.95rem}
+.ac-btn{display:inline-flex;align-items:center;gap:.45em;padding:.55em 1.1em;border-radius:.6rem;background:var(--g);color:#fff!important;font-weight:700}
+.ac-btn.ac-wa-btn{background:#1faa55}
+.ac-btn:hover{filter:brightness(1.08)}
+.ac-socialrow{margin:1rem 0 .5rem}
+.ac-socialrow>span{font-size:.85rem;color:var(--mute);font-weight:600;display:block;margin-bottom:.4rem}
+
+/* Schede (sport, eventi) */
+.ac-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem;margin:1.5rem 0}
+.ac-card{display:flex;flex-direction:column;border:1px solid var(--g-line);border-radius:1rem;overflow:hidden;background:var(--card)}
+.ac-card-img{display:block;position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,rgba(var(--color-primary-500),1),rgba(var(--color-primary-800),1));color:#fff!important}
+.ac-card-img img{width:100%;height:100%;object-fit:cover;margin:0!important}
+.ac-card-img .ac-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:3.2rem;font-weight:800;opacity:.9}
+.ac-card-img .ac-ext{position:absolute;top:.6rem;right:.6rem;background:#fff;color:var(--g);border-radius:999px;padding:.2rem .6rem;font-size:.8rem;font-weight:700;display:flex;gap:.25rem;align-items:center}
+.ac-card-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.ac-card-body h3{margin:0!important;font-size:1.3rem;font-weight:700}
+.ac-card-body h3 a{color:var(--ink)!important}
+.ac-card-body p{margin:0!important;color:var(--mute);font-size:.95rem;line-height:1.45}
+.ac-card-foot{margin-top:auto;display:flex;flex-direction:column;gap:.5rem}
+
+/* Blocchi contatto nelle pagine sport */
+.ac-box{border:1px solid var(--g-line);background:var(--g-soft);border-radius:1rem;padding:1rem 1.2rem;margin:1.2rem 0;display:grid;gap:.7rem}
+.ac-box h3{margin:0!important;font-size:1.15rem}
+
+/* Calendario eventi */
+.ac-cal{list-style:none!important;padding:0!important;margin:1rem 0!important;display:grid;gap:.9rem}
+.ac-cal li{margin:0!important;padding:0!important;display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:1rem;border:1px solid var(--g-line);border-radius:1rem;background:var(--card);overflow:hidden}
+.ac-cal li::before{display:none!important}
+.ac-date{background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.7rem .3rem;text-align:center;line-height:1.05}
+.ac-date b{font-size:1.9rem}
+.ac-date span{font-size:.8rem;text-transform:uppercase;font-weight:700;letter-spacing:.04em}
+.ac-date small{font-size:.72rem;opacity:.85;margin-top:.2rem}
+.ac-cal .ac-past .ac-date{background:rgba(var(--color-neutral-500),1)}
+.ac-ev{padding:.8rem 1rem .9rem 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:start}
+.ac-ev h3{margin:0 0 .2rem!important;font-size:1.15rem;font-weight:700}
+.ac-ev p{margin:.1rem 0 .4rem!important;font-size:.95rem;color:var(--mute)}
+.ac-ev .ac-when{font-size:.85rem;font-weight:600;color:var(--g)}
+.ac-ev img{width:6.5rem;border-radius:.5rem;margin:0!important;cursor:zoom-in}
+.ac-feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.2rem 0}
+.ac-feat a{position:relative;display:flex;align-items:flex-end;min-height:190px;border-radius:1rem;overflow:hidden;color:#fff!important;padding:1.1rem 1.2rem;background:linear-gradient(135deg,#138a3e,#0b4d23)}
+.ac-feat a.ac-xmas{background:linear-gradient(135deg,#b3202a,#6d0f16)}
+.ac-feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0!important;opacity:.35}
+.ac-feat a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.6))}
+.ac-feat span{z-index:1}
+.ac-count[hidden]{display:none}
+.ac-feat span{position:relative}
+.ac-feat b{display:block;font-size:1.5rem;line-height:1.1}
+.ac-feat small{font-size:.95rem;opacity:.95}
+.ac-count{display:inline-block;background:#fff;color:#b3202a;border-radius:999px;font-weight:800;padding:.15rem .7rem;font-size:.85rem;margin-bottom:.5rem}
+
+@media (max-width:640px){
+  .ac-call{grid-template-columns:minmax(0,1fr)}
+  .ac-feat{grid-template-columns:minmax(0,1fr)}
+  .ac-ev{grid-template-columns:minmax(0,1fr)}
+  .ac-ev img{width:100%;max-width:14rem}
+  .ac-cal li{grid-template-columns:4.3rem minmax(0,1fr)}
+}
+</style>
+<style>
+.ac-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem;margin:1rem 0 1.6rem}
+.ac-gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem;margin:0!important;cursor:zoom-in}
+</style>

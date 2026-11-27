@@ -1,0 +1,16 @@
+# Calendario eventi mostrato nella pagina /eventi/.
+# Ogni evento:
+#   data:        giorno di inizio (AAAA-MM-GG)
+#   fine:        (facoltativo) ultimo giorno, per eventi di più giorni
+#   orario:      (facoltativo) testo libero, es. "dalle 19.30"
+#   titolo:      nome dell'evento
+#   descrizione: due righe (testo del post)
+#   locandina:   (facoltativo) file in content/eventi/locandine/, es. "natale-2026.jpg"
+#   link:        (facoltativo) pagina del sito o post Instagram
+# Gli eventi con data passata finiscono da soli in "Eventi passati" alla pubblicazione successiva.
+
+- data: 2026-12-19
+  orario: "10.00 – 13.00 e 14.00 – 17.00, turni da 20 minuti su prenotazione"
+  titolo: "Set fotografico di Natale 📸"
+  descrizione: "All'Oasi Biancoverde un angolo con albero, luci e decorazioni per una foto ricordo con la famiglia, i bambini, gli amici… anche a quattro zampe."
+  link: "/set-fotografico/"

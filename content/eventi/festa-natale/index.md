@@ -1,32 +1,24 @@
 ---
-title: "Festa di Natale"
-description: "La Festa di Natale della Società Atletica Castello"
-summary: "Il Natale all'Atletica Castello: festa, auguri e iniziative per le famiglie."
+title: "Natale all'Atletica Castello"
+summary: "Set fotografico, festa e auguri all'Oasi Biancoverde."
+weight: 20
+classe: "ac-xmas"
+conto: 2026-12-19
 showDate: false
 showReadingTime: false
-weight: 20
-# Togli "draft: true" quando la pagina è completa: finché c'è, la pagina non viene pubblicata.
 draft: true
 ---
 
-{{< lead >}}
 A dicembre l'Oasi Biancoverde si veste a festa per scambiarsi gli auguri con soci, atleti e famiglie.
-{{< /lead >}}
 
-## Il programma
+<!-- DA COMPLETARE con i post Instagram: data e programma della Festa di Natale, eventuali altri appuntamenti di dicembre. -->
 
-<!-- DA COMPLETARE con i post social: data, orari, programma (Babbo Natale, merenda, tombola, set fotografico...), prezzi e prenotazioni. -->
+## Sabato 19 dicembre · Set fotografico di Natale 📸
 
-Per informazioni chiama il [{{< icon "phone" >}} 353 4937251](tel:+393534937251) o scrivi su [WhatsApp {{< icon "whatsapp" >}}](https://wa.me/393534937251).
+Un angolo con albero, luci e decorazioni dove scattare una foto ricordo con la famiglia, i bambini, gli amici e gli amici a quattro zampe. Turni da 20 minuti, la mattina dalle 10.00 alle 13.00 e il pomeriggio dalle 14.00 alle 17.00.
 
-## Le edizioni passate
+[Prenota il tuo turno ›](/set-fotografico/)
 
-<!-- DA COMPLETARE con i post social: foto e racconto delle feste degli anni scorsi. Metti le foto in content/eventi/festa-natale/img/ e usa:
-{{</* gallery */>}}
-  <img src="img/foto1.jpg" class="grid-w50" alt="Festa di Natale" />
-{{</* /gallery */>}}
--->
+## Informazioni
 
-## Dove siamo
-
-Oasi Biancoverde – Società Atletica Castello, Via Reginaldo Giuliani 518, Firenze ([apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)).
+Chiama il [353 493 7251](tel:+393534937251) o scrivi su [WhatsApp](https://wa.me/393534937251). Oasi Biancoverde, Via Reginaldo Giuliani 518, Firenze.
