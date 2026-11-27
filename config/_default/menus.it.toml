@@ -16,9 +16,71 @@
   weight = 1
 
 [[main]]
+  name = "Sport"
+  identifier = "sport"
+  pageRef = "sport"
+  weight = 2
+
+[[main]]
+  name = "Ginnastica Ritmica"
+  parent = "sport"
+  pageRef = "sport/ritmica"
+  weight = 1
+
+[[main]]
+  name = "Ginnastica Adulti"
+  parent = "sport"
+  pageRef = "sport/ginnastica-adulti"
+  weight = 2
+
+[[main]]
+  name = "Pallavolo"
+  parent = "sport"
+  pageRef = "sport/pallavolo"
+  weight = 3
+
+[[main]]
+  name = "Calcio"
+  parent = "sport"
+  pageRef = "sport/calcio"
+  weight = 4
+
+[[main]]
+  name = "Podismo e Atletica"
+  parent = "sport"
+  pageRef = "sport/podismo"
+  weight = 5
+
+[[main]]
+  name = "Calcetto"
+  parent = "sport"
+  pageRef = "calcetto"
+  weight = 6
+
+# Menu Eventi: le pagine sono ancora in bozza (draft: true).
+# Quando le pubblichi, togli il "#" davanti alle righe qui sotto.
+# [[main]]
+#   name = "Eventi"
+#   identifier = "eventi"
+#   pageRef = "eventi"
+#   weight = 3
+
+# [[main]]
+#   name = "Festa Biancoverde"
+#   parent = "eventi"
+#   pageRef = "eventi/festa-biancoverde"
+#   weight = 1
+
+# [[main]]
+#   name = "Festa di Natale"
+#   parent = "eventi"
+#   pageRef = "eventi/festa-natale"
+#   weight = 2
+
+[[main]]
   name = "Storia"
   pageRef = "storia"
-  weight = 2
+  weight = 4
 
 [[main]]
   name = "Statuto"

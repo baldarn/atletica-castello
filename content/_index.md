@@ -13,7 +13,7 @@ Vi aspettiamo dal giovedì alla domenica
 
 Organizziamo cene, feste di compleanno e la pizzeria è sempre aperta
 
-Per info e prenotazioni contattare il numero [{{< icon "phone" >}} 353 4937251](tel:3534937251) o inviare un [messaggio whatsapp {{< icon "whatsapp" >}}](https://wa.me/3534937251)
+Per info e prenotazioni contattare il numero [{{< icon "phone" >}} 353 4937251](tel:3534937251) o inviare un [messaggio whatsapp {{< icon "whatsapp" >}}](https://wa.me/393534937251)
 
 Il giardino è accessibile dalle 17:30 alle 23:00
 
