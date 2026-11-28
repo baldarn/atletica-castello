@@ -39,12 +39,6 @@ Un angolo con albero, luci e decorazioni dove scattare una foto ricordo con la f
 
 [Prenota il tuo turno ›](/set-fotografico/)
 
-## Il Natale 2025
-
-Sabato 13 dicembre 2025 la festa è cominciata nel pomeriggio con il mercatino di artigianato rionale, la merenda con biscotti, cioccolata calda e vin brulé, l'angolo delle letterine e l'arrivo a sorpresa di Babbo Natale, ed è proseguita con la cena di Natale sotto il tendone grande. Grazie a tutti gli «elfi» volontari e al CaffèLorenzo per i biscotti. Il 6 gennaio è poi arrivata la Befana, con animazione, caccia al tesoro e una calza per ogni bambino.
-
-<!-- DA COMPLETARE: altri contenuti sul Natale 2025 (in arrivo). -->
-
 ## Dove siamo
 
 Oasi Biancoverde, Via Reginaldo Giuliani 518, Firenze · [Apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)
