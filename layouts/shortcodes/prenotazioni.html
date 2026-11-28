@@ -268,7 +268,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.ok) {
-          esito.textContent = "✅ Prenotazione confermata per " + dataLunga(selGiorno) + " alle " + selOra + ". Segnati giorno e orario: non inviamo email di conferma. Se non puoi più venire chiama il 353 493 7251.";
+          esito.textContent = "✅ Prenotazione confermata per " + dataLunga(selGiorno) + " alle " + selOra + ".";
           form.querySelectorAll("input, textarea").forEach(function (el) { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
           occupati.push(selOra); selOra = null; riep.textContent = ""; msg.hidden = true;
           stepForm.hidden = true; esito.hidden = false; disegnaOrari();

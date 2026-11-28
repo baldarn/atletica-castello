@@ -69,7 +69,7 @@ L'ordine dei passi 4 e 5 conta: se la chiave segreta c'è ma il sito non mostra 
   Così una sola persona non può occupare tutti i turni.
 - **Orari passati**: non si possono prenotare giorni od orari già iniziati (fuso orario `Europe/Rome`);
   la pagina li mostra barrati e il backend li rifiuta comunque.
-- **Niente email a chi prenota**: il modulo chiede solo il telefono e la conferma compare sulla pagina.
+- **Niente email a chi prenota**: il modulo chiede solo il telefono.
   La colonna "Email" del foglio resta (vuota per le nuove prenotazioni) per non spostare le altre colonne.
 - **Avviso a chi organizza** (facoltativo): con `NOTIFICA_A` in `CONFIG` ogni prenotazione arriva anche per email
   a quell'indirizzo. Un account Gmail gratuito può inviare circa 100 email al giorno.
