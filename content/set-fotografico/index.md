@@ -11,6 +11,9 @@ sharingLinks: ["whatsapp", "facebook", "telegram", "email"]
 # Indirizzo della Web App di Google Apps Script (vedi tools/prenotazioni/README.md).
 # Finché è vuoto la pagina mostra "Le prenotazioni apriranno a breve".
 scriptUrl: "https://script.google.com/macros/s/AKfycbx1XDBcAyAbyA79FBN8peStWFRlrL-p9Ora2sJboSZyUt8FusDrdQPPuJX0GDsQ76Cl4g/exec"
+# Chiave pubblica (site key) di Cloudflare Turnstile per l'anti-robot (vedi tools/prenotazioni/README.md).
+# Vuota = nessuna verifica anti-robot.
+turnstileSiteKey: ""
 ---
 
 ## Sabato 19 dicembre: il set fotografico di Natale all'Atletica Castello 📸
@@ -23,8 +26,7 @@ Per evitare attese abbiamo organizzato la giornata in **turni da 20 minuti**:
 - **Mattina:** dalle 10:00 alle 13:00
 - **Pomeriggio:** dalle 14:00 alle 17:00
 
-Scegli qui sotto l'orario che preferisci e compila il modulo: riceverai un'email di conferma con il riepilogo
-della prenotazione. Ti chiediamo di arrivare qualche minuto prima dell'orario prenotato.
+Scegli qui sotto l'orario che preferisci e compila il modulo. Ti chiediamo di arrivare qualche minuto prima dell'orario prenotato.
 
 Per informazioni chiamaci al [{{< icon "phone" >}} 353 4937251](tel:3534937251) o scrivici su
 [WhatsApp {{< icon "whatsapp" >}}](https://wa.me/3534937251).
