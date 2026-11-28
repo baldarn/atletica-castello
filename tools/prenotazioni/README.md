@@ -12,8 +12,8 @@ Finché `scriptUrl` nel front matter della pagina è vuoto, il sito mostra
 1. Apri su Google Drive il file **natale2026_setfoto** (crealo se non esiste: un Foglio Google vuoto).
 2. Menu **Estensioni → Apps Script**.
 3. Cancella il contenuto di `Codice.gs`, incolla tutto il contenuto di [`Code.gs`](Code.gs) e salva (💾).
-   Controlla l'oggetto `CONFIG` in cima (giorni, orari e durata dei turni, email di risposta, eventuale `NOTIFICA_A`
-   per ricevere una copia di ogni prenotazione).
+   Controlla l'oggetto `CONFIG` in cima (giorni, orari e durata dei turni, eventuale `NOTIFICA_A`
+   per ricevere un avviso a ogni prenotazione).
 4. Nella barra in alto scegli la funzione **`installa`** e premi **Esegui**.
    Google chiede le autorizzazioni (accesso al foglio e invio email a tuo nome): accettale
    (se compare "App non verificata": *Avanzate → Vai al progetto*).
@@ -64,13 +64,15 @@ L'ordine dei passi 4 e 5 conta: se la chiave segreta c'è ma il sito non mostra 
 - **Doppie prenotazioni**: ogni turno può essere prenotato una sola volta. Il controllo avviene
   con un lock, quindi anche due invii contemporanei non possono prendere lo stesso orario;
   chi arriva secondo vede un messaggio e la lista aggiornata degli orari liberi.
-- **Una prenotazione a persona**: dentro lo stesso lock il backend rifiuta la richiesta se l'email
-  (senza maiuscole/spazi) o il telefono (solo cifre, senza +39) hanno già una prenotazione.
+- **Una prenotazione a persona**: dentro lo stesso lock il backend rifiuta la richiesta se il telefono
+  (solo cifre, senza +39) ha già una prenotazione.
   Così una sola persona non può occupare tutti i turni.
 - **Orari passati**: non si possono prenotare giorni od orari già iniziati (fuso orario `Europe/Rome`);
   la pagina li mostra barrati e il backend li rifiuta comunque.
-- **Email di conferma**: inviata automaticamente all'indirizzo indicato, con "rispondi a"
-  `sito@societaatleticacastello.it`. Un account Gmail gratuito può inviare circa 100 email al giorno.
+- **Niente email a chi prenota**: il modulo chiede solo il telefono e la conferma compare sulla pagina.
+  La colonna "Email" del foglio resta (vuota per le nuove prenotazioni) per non spostare le altre colonne.
+- **Avviso a chi organizza** (facoltativo): con `NOTIFICA_A` in `CONFIG` ogni prenotazione arriva anche per email
+  a quell'indirizzo. Un account Gmail gratuito può inviare circa 100 email al giorno.
 - **Anti-spam**: il modulo ha un campo nascosto "trappola" che i bot compilano e le persone no.
 - **Annullare una prenotazione**: basta cancellare la riga dal foglio; l'orario torna libero subito e la persona può prenotare di nuovo.
 

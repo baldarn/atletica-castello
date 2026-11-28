@@ -26,8 +26,8 @@ Per evitare attese abbiamo organizzato la giornata in **turni da 20 minuti**:
 - **Mattina:** dalle 10:00 alle 13:00
 - **Pomeriggio:** dalle 14:00 alle 17:00
 
-Scegli qui sotto l'orario che preferisci e compila il modulo: riceverai un'email di conferma con il riepilogo
-della prenotazione. Ti chiediamo di arrivare qualche minuto prima dell'orario prenotato.
+Scegli qui sotto l'orario che preferisci e compila il modulo: la conferma compare subito sulla pagina,
+segnati giorno e orario. Ti chiediamo di arrivare qualche minuto prima dell'orario prenotato.
 
 Per informazioni chiamaci al [{{< icon "phone" >}} 353 4937251](tel:3534937251) o scrivici su
 [WhatsApp {{< icon "whatsapp" >}}](https://wa.me/3534937251).

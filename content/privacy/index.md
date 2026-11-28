@@ -23,9 +23,9 @@ La scelta del tema chiaro o scuro viene salvata solo nel tuo browser e non ci vi
 
 ## Prenotazioni online
 
-Quando prenoti un servizio dal sito, come il set fotografico di Natale, ci invii nome, cognome, email, telefono ed eventuali note. Li usiamo solo per gestire la prenotazione e contattarti.
+Quando prenoti un servizio dal sito, come il set fotografico di Natale, ci invii nome, cognome, telefono ed eventuali note. Li usiamo solo per gestire la prenotazione e contattarti.
 
-- Le prenotazioni sono salvate in un **Foglio Google** e l'email di conferma parte da un account **Gmail**: questi dati sono quindi trattati anche da Google come fornitore del servizio.
+- Le prenotazioni sono salvate in un **Foglio Google**: questi dati sono quindi trattati anche da Google come fornitore del servizio.
 - Il modulo può essere protetto da **Cloudflare Turnstile**, una verifica anti-robot di solito invisibile. Turnstile riceve alcuni dati tecnici del browser e del dispositivo, ad esempio l'indirizzo IP, solo per verificare che la richiesta non arrivi da un programma automatico. Non usa cookie di profilazione. [Privacy di Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
 ## Mappa e link esterni

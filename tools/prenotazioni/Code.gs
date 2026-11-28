@@ -9,7 +9,7 @@
  *   GET  ?action=config                     -> { ok: true, giorni: [...], fasce: [["10:00","13:00"], ...], durata: 20 }
  *   GET  ?action=occupati&data=AAAA-MM-GG  -> { ok: true, occupati: ["10:00", ...] }
  *   POST body JSON (Content-Type text/plain) {action:"prenota", data, orario, nome, cognome,
- *        email, telefono, note, privacy, sito, captcha}  -> { ok: true } | { ok: false, errore, occupati? }
+ *        telefono, note, privacy, sito, captcha}  -> { ok: true } | { ok: false, errore, occupati? }
  *
  * Anti-robot (facoltativo): se nelle proprietà dello script c'è TURNSTILE_SECRET, ogni prenotazione
  * deve avere un gettone Cloudflare Turnstile valido ("captcha"), verificato qui prima di salvare.
@@ -22,15 +22,12 @@ var CONFIG = {
   // Estensioni > Apps Script dentro il file stesso (script "collegato").
   ID_FILE: '',
   TITOLO: 'Set fotografico di Natale',
-  LUOGO: 'Società Atletica Castello - Oasi Biancoverde, Via Reginaldo Giuliani 518, Firenze',
   // giorni prenotabili, fasce orarie e durata: la pagina web li legge da qui (?action=config)
   GIORNI: ['2026-12-19'],
   FASCE: [['10:00', '13:00'], ['14:00', '17:00']],
   DURATA_MINUTI: 20,
   MITTENTE: 'Società Atletica Castello',
-  RISPONDI_A: 'sito@societaatleticacastello.it',
-  TELEFONO_INFO: '353 4937251',
-  // email che riceve una copia di ogni prenotazione (vuoto = nessuna notifica)
+  // email che riceve un avviso a ogni prenotazione (vuoto = nessun avviso)
   NOTIFICA_A: '',
   // fuso orario usato per non accettare turni già iniziati
   FUSO_ORARIO: 'Europe/Rome'
@@ -81,27 +78,30 @@ function doPost(e) {
   }
   try {
     var righe = righe_();
-    // una sola prenotazione per email e per numero di telefono
-    var email = normEmail_(d.email), tel = normTel_(d.telefono);
-    var giaPrenotato = righe.some(function (r) { return normEmail_(r[4]) === email || normTel_(r[5]) === tel; });
+    // una sola prenotazione per numero di telefono
+    var tel = normTel_(d.telefono);
+    var giaPrenotato = righe.some(function (r) { return normTel_(r[5]) === tel; });
     if (giaPrenotato) {
-      return json_({ ok: false, errore: 'Risulta già una prenotazione con questa email o questo numero di telefono.' });
+      return json_({ ok: false, errore: 'Risulta già una prenotazione con questo numero di telefono.' });
     }
     var presi = occupatiDa_(righe, d.data);
     if (presi.indexOf(d.orario) >= 0) {
       return json_({ ok: false, errore: 'Ci dispiace, l\'orario delle ' + d.orario + ' è appena stato prenotato. Scegline un altro.', occupati: presi });
     }
+    // la colonna Email resta nel foglio (vuota) per non spostare le colonne delle prenotazioni già fatte
     foglio_().appendRow([new Date(), "'" + d.data, "'" + d.orario, pulisci_(d.nome), pulisci_(d.cognome),
-      pulisci_(d.email), "'" + str_(d.telefono), pulisci_(d.note), 'Sì']);
+      '', "'" + str_(d.telefono), pulisci_(d.note), 'Sì']);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
   }
 
-  try {
-    inviaConferma_(d);
-  } catch (err) {
-    console.error('Invio email fallito: ' + err);
+  if (CONFIG.NOTIFICA_A) {
+    try {
+      notifica_(d);
+    } catch (err) {
+      console.error('Invio notifica fallito: ' + err);
+    }
   }
   return json_({ ok: true });
 }
@@ -120,10 +120,9 @@ function valida_(d) {
   if (orariPrevisti_().indexOf(d.orario) < 0) return 'L\'orario scelto non è previsto.';
   if (d.data + ' ' + d.orario <= adesso_()) return 'Questo orario è già passato: scegline uno successivo.';
   if (!str_(d.nome) || !str_(d.cognome)) return 'Inserisci nome e cognome.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str_(d.email))) return 'Inserisci un indirizzo email valido.';
   if (!/^[+\d][\d\s./-]{5,}$/.test(str_(d.telefono))) return 'Inserisci un numero di telefono valido.';
   if (d.privacy !== true) return 'È necessario accettare l\'informativa sulla privacy.';
-  if (str_(d.nome).length > 60 || str_(d.cognome).length > 60 || str_(d.email).length > 120 ||
+  if (str_(d.nome).length > 60 || str_(d.cognome).length > 60 ||
       str_(d.telefono).length > 30 || str_(d.note).length > 500) return 'Alcuni campi sono troppo lunghi.';
   return null;
 }
@@ -150,7 +149,6 @@ function adesso_() {
   return Utilities.formatDate(new Date(), CONFIG.FUSO_ORARIO, 'yyyy-MM-dd HH:mm');
 }
 
-function normEmail_(v) { return str_(v).replace(/^'/, '').replace(/\s+/g, '').toLowerCase(); }
 
 // solo cifre, senza prefisso internazionale italiano: "+39 333 123 4567" = "3331234567"
 function normTel_(v) {
@@ -159,36 +157,19 @@ function normTel_(v) {
   return t;
 }
 
-function inviaConferma_(d) {
+/** Avvisa chi organizza (CONFIG.NOTIFICA_A) di ogni nuova prenotazione. */
+function notifica_(d) {
   var quando = dataLunga_(d.data) + ' alle ore ' + d.orario;
-  var testo =
-    'Ciao ' + pulisci_(d.nome) + ',\n\n' +
-    'la tua prenotazione per il ' + CONFIG.TITOLO + ' è confermata!\n\n' +
-    'Quando: ' + quando + ' (turno di ' + CONFIG.DURATA_MINUTI + ' minuti)\n' +
-    'Dove: ' + CONFIG.LUOGO + '\n' +
-    'Nome: ' + pulisci_(d.nome) + ' ' + pulisci_(d.cognome) + '\n' +
-    'Telefono: ' + pulisci_(d.telefono) + '\n' +
-    (str_(d.note) ? 'Note: ' + pulisci_(d.note) + '\n' : '') +
-    '\nTi chiediamo di arrivare qualche minuto prima dell\'orario prenotato.\n' +
-    'Se non puoi più venire o per qualsiasi informazione rispondi a questa email o chiama il ' + CONFIG.TELEFONO_INFO + '.\n\n' +
-    'A presto e buone feste! 🎄\n' + CONFIG.MITTENTE;
-
   MailApp.sendEmail({
-    to: str_(d.email),
-    subject: 'Conferma prenotazione ' + CONFIG.TITOLO + ' - ' + quando,
-    body: testo,
-    name: CONFIG.MITTENTE,
-    replyTo: CONFIG.RISPONDI_A
+    to: CONFIG.NOTIFICA_A,
+    subject: 'Nuova prenotazione ' + CONFIG.TITOLO + ': ' + quando,
+    body:
+      'Quando: ' + quando + ' (turno di ' + CONFIG.DURATA_MINUTI + ' minuti)\n' +
+      'Nome: ' + pulisci_(d.nome) + ' ' + pulisci_(d.cognome) + '\n' +
+      'Telefono: ' + pulisci_(d.telefono) + '\n' +
+      (str_(d.note) ? 'Note: ' + pulisci_(d.note) + '\n' : ''),
+    name: CONFIG.MITTENTE
   });
-
-  if (CONFIG.NOTIFICA_A) {
-    MailApp.sendEmail({
-      to: CONFIG.NOTIFICA_A,
-      subject: 'Nuova prenotazione set fotografico: ' + quando,
-      body: testo.replace(/^Ciao [^\n]*\n\n/, '') + '\n\nEmail: ' + str_(d.email),
-      name: CONFIG.MITTENTE
-    });
-  }
 }
 
 // ---------------------------------------------------------------- utilità

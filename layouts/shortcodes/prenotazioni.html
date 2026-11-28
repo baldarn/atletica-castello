@@ -108,13 +108,12 @@
       <div class="prn-full prn-riepilogo"></div>
       <div><label for="{{ $id }}-nome">Nome *</label><input type="text" id="{{ $id }}-nome" name="nome" required autocomplete="given-name" maxlength="60"></div>
       <div><label for="{{ $id }}-cognome">Cognome *</label><input type="text" id="{{ $id }}-cognome" name="cognome" required autocomplete="family-name" maxlength="60"></div>
-      <div><label for="{{ $id }}-email">Email *</label><input type="email" id="{{ $id }}-email" name="email" required autocomplete="email" maxlength="120"></div>
       <div><label for="{{ $id }}-telefono">Telefono *</label><input type="tel" id="{{ $id }}-telefono" name="telefono" required autocomplete="tel" maxlength="30"></div>
       <div class="prn-full"><label for="{{ $id }}-note">Note</label><textarea id="{{ $id }}-note" name="note" rows="3" maxlength="500" placeholder="Es. numero di bambini, richieste particolari…"></textarea></div>
       <div class="prn-hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
       <div class="prn-full"><label class="prn-check"><input type="checkbox" name="privacy" required>
         <span>Ho letto l'<a href="{{ $privacy }}" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per la gestione della prenotazione. *</span></label></div>
-      <p class="prn-full prn-privacy-extra">Le prenotazioni sono gestite con Fogli Google e Gmail{{ if $turnstile }}; il modulo è protetto dalla verifica anti-robot Cloudflare Turnstile{{ end }}. Dettagli nella <a href="/privacy/" target="_blank" rel="noopener">privacy del sito</a>.</p>
+      <p class="prn-full prn-privacy-extra">Le prenotazioni sono salvate in un Foglio Google{{ if $turnstile }}; il modulo è protetto dalla verifica anti-robot Cloudflare Turnstile{{ end }}. Dettagli nella <a href="/privacy/" target="_blank" rel="noopener">privacy del sito</a>.</p>
       {{- with $turnstile }}
       <div class="prn-full"><div class="cf-turnstile" data-sitekey="{{ . }}" data-language="it" data-theme="auto" data-size="flexible" data-appearance="interaction-only"></div></div>
       {{- end }}
@@ -252,14 +251,13 @@
     var dati = {
       action: "prenota", data: selGiorno, orario: selOra,
       nome: (fd.get("nome") || "").trim(), cognome: (fd.get("cognome") || "").trim(),
-      email: (fd.get("email") || "").trim(), telefono: (fd.get("telefono") || "").trim(),
+      telefono: (fd.get("telefono") || "").trim(),
       note: (fd.get("note") || "").trim(), privacy: !!fd.get("privacy"), sito: fd.get("sito") || "",
       captcha: fd.get("cf-turnstile-response") || ""
     };
     var capBox = root.querySelector(".cf-turnstile");
     if (!selGiorno || !selOra) return mostraMsg("Scegli un giorno e un orario.");
-    if (!dati.nome || !dati.cognome || !dati.email || !dati.telefono) return mostraMsg("Compila tutti i campi obbligatori (*).");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dati.email)) return mostraMsg("Inserisci un indirizzo email valido.");
+    if (!dati.nome || !dati.cognome || !dati.telefono) return mostraMsg("Compila tutti i campi obbligatori (*).");
     if (!/^[+\d][\d\s./-]{5,}$/.test(dati.telefono)) return mostraMsg("Inserisci un numero di telefono valido.");
     if (!dati.privacy) return mostraMsg("Per prenotare è necessario accettare l'informativa sulla privacy.");
     if (capBox && !dati.captcha) return mostraMsg("Attendi qualche secondo la verifica anti-robot (o completala qui sopra), poi premi di nuovo Prenota.");
@@ -270,7 +268,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (j && j.ok) {
-          esito.textContent = "✅ Prenotazione confermata per " + dataLunga(selGiorno) + " alle " + selOra + ". Ti abbiamo inviato un'email di conferma a " + dati.email + ".";
+          esito.textContent = "✅ Prenotazione confermata per " + dataLunga(selGiorno) + " alle " + selOra + ". Segnati giorno e orario: non inviamo email di conferma. Se non puoi più venire chiama il 353 493 7251.";
           form.querySelectorAll("input, textarea").forEach(function (el) { if (el.type === "checkbox") el.checked = false; else el.value = ""; });
           occupati.push(selOra); selOra = null; riep.textContent = ""; msg.hidden = true;
           stepForm.hidden = true; esito.hidden = false; disegnaOrari();
