@@ -11,6 +11,9 @@ sharingLinks: ["whatsapp", "facebook", "telegram", "email"]
 # Indirizzo della Web App di Google Apps Script (vedi tools/prenotazioni/README.md).
 # Finché è vuoto la pagina mostra "Le prenotazioni apriranno a breve".
 scriptUrl: "https://script.google.com/macros/s/AKfycbx1XDBcAyAbyA79FBN8peStWFRlrL-p9Ora2sJboSZyUt8FusDrdQPPuJX0GDsQ76Cl4g/exec"
+# Chiave pubblica (site key) di Cloudflare Turnstile per l'anti-robot (vedi tools/prenotazioni/README.md).
+# Vuota = nessuna verifica anti-robot.
+turnstileSiteKey: ""
 ---
 
 ## Sabato 19 dicembre: il set fotografico di Natale all'Atletica Castello 📸

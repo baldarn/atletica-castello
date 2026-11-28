@@ -9,7 +9,10 @@
  *   GET  ?action=config                     -> { ok: true, giorni: [...], fasce: [["10:00","13:00"], ...], durata: 20 }
  *   GET  ?action=occupati&data=AAAA-MM-GG  -> { ok: true, occupati: ["10:00", ...] }
  *   POST body JSON (Content-Type text/plain) {action:"prenota", data, orario, nome, cognome,
- *        email, telefono, note, privacy, sito}  -> { ok: true } | { ok: false, errore, occupati? }
+ *        email, telefono, note, privacy, sito, captcha}  -> { ok: true } | { ok: false, errore, occupati? }
+ *
+ * Anti-robot (facoltativo): se nelle proprietà dello script c'è TURNSTILE_SECRET, ogni prenotazione
+ * deve avere un gettone Cloudflare Turnstile valido ("captcha"), verificato qui prima di salvare.
  */
 
 // ---------------------------------------------------------------- configurazione
@@ -63,6 +66,12 @@ function doPost(e) {
 
   var errore = valida_(d);
   if (errore) return json_({ ok: false, errore: errore });
+
+  // verifica anti-robot (attiva solo se è impostata la chiave segreta nelle proprietà dello script)
+  var segreto = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (segreto && !verificaTurnstile_(segreto, d.captcha)) {
+    return json_({ ok: false, errore: 'Verifica anti-robot non riuscita: attendi qualche secondo e premi di nuovo Prenota.' });
+  }
 
   var lock = LockService.getScriptLock();
   try {
@@ -183,6 +192,23 @@ function inviaConferma_(d) {
 }
 
 // ---------------------------------------------------------------- utilità
+function verificaTurnstile_(segreto, gettone) {
+  if (!gettone) return false;
+  try {
+    var r = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post',
+      payload: { secret: segreto, response: String(gettone) },
+      muteHttpExceptions: true
+    });
+    var j = JSON.parse(r.getContentText() || '{}');
+    if (!j.success) console.warn('Turnstile rifiutato: ' + JSON.stringify(j['error-codes'] || []));
+    return j.success === true;
+  } catch (err) {
+    console.error('Verifica Turnstile non riuscita: ' + err);
+    return false;
+  }
+}
+
 function foglio_() {
   var ss = CONFIG.ID_FILE ? SpreadsheetApp.openById(CONFIG.ID_FILE) : SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(CONFIG.NOME_FOGLIO);

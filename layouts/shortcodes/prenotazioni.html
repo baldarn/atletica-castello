@@ -11,11 +11,15 @@
     scriptUrl: "https://script.google.com/macros/s/.../exec"
   Se scriptUrl è vuoto la pagina mostra "Le prenotazioni apriranno a breve".
 
+  Anti-robot (facoltativo): con turnstileSiteKey nel front matter il modulo usa Cloudflare Turnstile
+  e lo script verifica il risultato (chiave segreta nelle proprietà dello script, vedi README).
+
   Esempio:
     {{< prenotazioni >}}
 */}}
 {{- $privacy := .Get "privacy" | default "/informativa_privacy.pdf" -}}
 {{- $scriptUrl := .Page.Params.scriptUrl | default "" -}}
+{{- $turnstile := .Page.Params.turnstileSiteKey | default "" -}}
 {{- $id := printf "prenotazioni-%d" .Ordinal -}}
 
 <style>
@@ -109,6 +113,9 @@
       <div class="prn-hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
       <div class="prn-full"><label class="prn-check"><input type="checkbox" name="privacy" required>
         <span>Ho letto l'<a href="{{ $privacy }}" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per la gestione della prenotazione. *</span></label></div>
+      {{- with $turnstile }}
+      <div class="prn-full"><div class="cf-turnstile" data-sitekey="{{ . }}" data-language="it" data-theme="auto" data-size="flexible" data-appearance="interaction-only"></div></div>
+      {{- end }}
       <div class="prn-full prn-msg" hidden role="status" aria-live="polite"></div>
       <div class="prn-full"><button type="submit" class="prn-submit">Prenota</button></div>
     </form>
@@ -119,6 +126,9 @@
 </div>
 
 {{- if ne $scriptUrl "" }}
+{{- if $turnstile }}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{{- end }}
 <script>
 (function () {
   var root = document.getElementById({{ $id }});
@@ -241,13 +251,16 @@
       action: "prenota", data: selGiorno, orario: selOra,
       nome: (fd.get("nome") || "").trim(), cognome: (fd.get("cognome") || "").trim(),
       email: (fd.get("email") || "").trim(), telefono: (fd.get("telefono") || "").trim(),
-      note: (fd.get("note") || "").trim(), privacy: !!fd.get("privacy"), sito: fd.get("sito") || ""
+      note: (fd.get("note") || "").trim(), privacy: !!fd.get("privacy"), sito: fd.get("sito") || "",
+      captcha: fd.get("cf-turnstile-response") || ""
     };
+    var capBox = root.querySelector(".cf-turnstile");
     if (!selGiorno || !selOra) return mostraMsg("Scegli un giorno e un orario.");
     if (!dati.nome || !dati.cognome || !dati.email || !dati.telefono) return mostraMsg("Compila tutti i campi obbligatori (*).");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dati.email)) return mostraMsg("Inserisci un indirizzo email valido.");
     if (!/^[+\d][\d\s./-]{5,}$/.test(dati.telefono)) return mostraMsg("Inserisci un numero di telefono valido.");
     if (!dati.privacy) return mostraMsg("Per prenotare è necessario accettare l'informativa sulla privacy.");
+    if (capBox && !dati.captcha) return mostraMsg("Attendi qualche secondo la verifica anti-robot (o completala qui sopra), poi premi di nuovo Prenota.");
 
     btn.disabled = true; btn.textContent = "Invio in corso…"; msg.hidden = true;
     // text/plain evita la richiesta preflight CORS verso Google Apps Script
@@ -266,7 +279,11 @@
         }
       })
       .catch(function () { mostraMsg("⚠️ Errore di connessione. Riprova tra qualche istante."); })
-      .then(function () { btn.disabled = false; btn.textContent = "Prenota"; });
+      .then(function () {
+        btn.disabled = false; btn.textContent = "Prenota";
+        // il gettone anti-robot vale una volta sola: se ne prepara uno nuovo
+        if (capBox && window.turnstile) { try { window.turnstile.reset(capBox); } catch (err) {} }
+      });
   });
 
   function caricaConfig() {
