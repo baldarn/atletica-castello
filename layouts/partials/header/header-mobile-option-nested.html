@@ -1,0 +1,9 @@
+{{- /* Menu mobile: voce con sottovoci (es. Eventi, Chi siamo) mostrata come gruppo. Stili in layouts/partials/extend-head.html (#menu-wrapper). */ -}}
+<li class="ac-m-group">
+  <span class="ac-m-label">{{ .Name | markdownify }}</span>
+  <ul class="ac-m-sub">
+    {{- range .Children }}
+    <li><a href="{{ .URL }}"{{ if or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") }} target="_blank" rel="noopener"{{ end }}>{{ .Name | markdownify }}</a></li>
+    {{- end }}
+  </ul>
+</li>

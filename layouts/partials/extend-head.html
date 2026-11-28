@@ -27,6 +27,30 @@ li>a.flex.items-center[href="/come-sostenerci/"]{display:inline-flex}
 #site-header nav a,#site-header nav p,header nav a p{white-space:nowrap}
 nav.md\:flex a,nav.md\:flex p,.nested-menu,.nested-menu p{white-space:nowrap}
 @media (max-width:1100px){nav.md\:flex{margin-left:1.5rem!important;column-gap:.9rem}nav.md\:flex>*{margin-left:0!important}nav.md\:flex p{font-size:.95rem!important}}
+
+/* Menu mobile (partials header/header-mobile-option-*.html): pannello pieno, voci a sinistra, social in fila */
+#menu-wrapper{background:rgba(var(--color-neutral),1)!important;backdrop-filter:none!important}
+.dark #menu-wrapper{background:rgba(var(--color-neutral-900),1)!important}
+#menu-wrapper>ul:first-child{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;text-align:left!important;gap:0;max-width:30rem;padding:.75rem 1.5rem 2rem!important;margin-top:0!important}
+#menu-wrapper>ul:first-child>li{margin:0!important;flex:0 0 100%}
+#menu-close-button{display:flex;justify-content:flex-end;padding:.25rem 0 .5rem}
+#menu-close-button span{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:999px;background:rgba(var(--color-neutral-200),1);font-size:1.2rem}
+.dark #menu-close-button span{background:rgba(var(--color-neutral-700),1)}
+.ac-m-item>a,.ac-m-sub a{display:flex;align-items:center;gap:.6rem;min-height:3rem;font-size:1.2rem;font-weight:600;color:rgba(var(--color-neutral-900),1);border-bottom:1px solid rgba(var(--color-neutral-200),1)}
+.dark .ac-m-item>a,.dark .ac-m-sub a{color:rgba(var(--color-neutral-100),1);border-color:rgba(var(--color-neutral-700),1)}
+.ac-m-item>a:hover,.ac-m-sub a:hover{color:rgba(var(--color-primary-700),1)}
+.ac-m-group{padding-top:1rem}
+.ac-m-label{display:block;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(var(--color-primary-700),1)}
+.dark .ac-m-label{color:rgba(var(--color-primary-400),1)}
+.ac-m-sub{list-style:none;margin:0;padding:0 0 0 .9rem;border-left:3px solid rgba(var(--color-primary-200),1)}
+.dark .ac-m-sub{border-color:rgba(var(--color-primary-800),1)}
+.ac-m-sub a{font-size:1.1rem;font-weight:500}
+#menu-wrapper .ac-m-group+.ac-m-item{padding-top:.5rem}
+#menu-wrapper .ac-m-cta{padding:1rem 0 .25rem}
+#menu-wrapper .ac-m-cta>a{justify-content:center;border:0;border-radius:999px;background:rgba(var(--color-primary-600),1);color:#fff!important;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#menu-wrapper .ac-m-social{flex:0 0 auto!important;padding:1.25rem .75rem 0 0}
+#menu-wrapper .ac-m-social a{display:grid;place-items:center;width:3rem;height:3rem;border-radius:999px;font-size:1.35rem;background:rgba(var(--color-primary-100),1);color:rgba(var(--color-primary-700),1)}
+.dark #menu-wrapper .ac-m-social a{background:rgba(var(--color-primary-900),1);color:rgba(var(--color-primary-300),1)}
 .ac-h2{display:flex;align-items:center;gap:.5rem}
 .ac-h2 .icon{width:1.1em;height:1.1em}
 .ac-h2 .icon svg{width:100%;height:100%}
@@ -99,11 +123,17 @@ nav.md\:flex a,nav.md\:flex p,.nested-menu,.nested-menu p{white-space:nowrap}
 .ac-count{display:inline-block;background:#fff;color:#b3202a;border-radius:999px;font-weight:800;padding:.15rem .7rem;font-size:.85rem;margin-bottom:.5rem}
 
 @media (max-width:640px){
+  .ac-chip{max-width:100%;white-space:normal}
   .ac-call{grid-template-columns:minmax(0,1fr)}
   .ac-feat{grid-template-columns:minmax(0,1fr)}
   .ac-ev{grid-template-columns:minmax(0,1fr)}
-  .ac-ev img{width:100%;max-width:14rem}
-  .ac-cal li{grid-template-columns:4.3rem minmax(0,1fr)}
+  /* Calendario su telefono: data in una striscia orizzontale sopra l'evento, così il testo usa tutta la larghezza */
+  .ac-cal li{grid-template-columns:minmax(0,1fr);gap:0}
+  .ac-date{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:.4rem;padding:.45rem 1rem}
+  .ac-date b{font-size:1.35rem}
+  .ac-date small{margin:0}
+  .ac-ev{padding:.75rem 1rem .9rem}
+  .ac-ev img{width:100%;max-width:12rem}
 }
 </style>
 <style>

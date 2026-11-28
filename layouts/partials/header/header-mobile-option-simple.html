@@ -1,0 +1,8 @@
+{{- /* Menu mobile: voce semplice. Le voci senza nome (solo icona: Facebook, Instagram, WhatsApp) stanno in fila in fondo. */ -}}
+{{- $ext := or (strings.HasPrefix .URL "http:") (strings.HasPrefix .URL "https:") -}}
+<li class="{{ if .Name }}ac-m-item{{ if eq .Identifier "sostienici" }} ac-m-cta{{ end }}{{ else }}ac-m-social{{ end }}">
+  <a href="{{ .URL }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}{{ if not .Name }} aria-label="{{ .Identifier | title }}"{{ end }}>
+    {{- with .Pre }}<span class="ac-m-icon">{{ partial "icon.html" . }}</span>{{ end -}}
+    {{- with .Name }}<span>{{ . | markdownify }}</span>{{ end -}}
+  </a>
+</li>
