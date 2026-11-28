@@ -9,6 +9,14 @@
 #   link:        (facoltativo) pagina del sito o post Instagram
 # Gli eventi con data passata finiscono da soli in "Eventi passati" alla pubblicazione successiva.
 
+- data: 2026-06-13
+  fine: 2026-06-28
+  orario: "Tutte le sere, sport, cultura e spettacolo"
+  titolo: "37ª Festa Biancoverde"
+  descrizione: "Due settimane di concerti, incontri, teatro, spettacoli per bambini ed esibizioni sportive all'Oasi Biancoverde."
+  locandina: "festa-biancoverde-2026.png"
+  link: "/eventi/festa-biancoverde/"
+
 - data: 2026-12-19
   orario: "10.00 – 13.00 e 14.00 – 17.00, turni da 20 minuti su prenotazione"
   titolo: "Set fotografico di Natale 📸"

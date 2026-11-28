@@ -1,12 +1,11 @@
 ---
 title: "Natale all'Atletica Castello"
-summary: "Set fotografico, festa e auguri all'Oasi Biancoverde."
+summary: "Il set fotografico di Natale e gli appuntamenti di dicembre all'Oasi Biancoverde."
 weight: 20
 classe: "ac-xmas"
 conto: 2026-12-19
 showDate: false
 showReadingTime: false
-draft: true
 ---
 
 A dicembre l'Oasi Biancoverde si veste a festa per scambiarsi gli auguri con soci, atleti e famiglie.

@@ -20,42 +20,35 @@
   pageRef = "sport"
   weight = 1
 
-# Menu Eventi: le pagine sono ancora in bozza (draft: true).
-# Quando le pubblichi togli il "#" dalle righe qui sotto e cancella la voce "Set fotografico" che segue.
-# [[main]]
-#   name = "Eventi"
-#   identifier = "eventi"
-#   pageRef = "eventi"
-#   weight = 2
-#
-# [[main]]
-#   name = "Calendario"
-#   parent = "eventi"
-#   pageRef = "eventi"
-#   weight = 1
-#
-# [[main]]
-#   name = "Festa Biancoverde"
-#   parent = "eventi"
-#   pageRef = "eventi/festa-biancoverde"
-#   weight = 2
-#
-# [[main]]
-#   name = "Natale 🎄"
-#   parent = "eventi"
-#   pageRef = "eventi/festa-natale"
-#   weight = 3
-#
-# [[main]]
-#   name = "Set fotografico"
-#   parent = "eventi"
-#   pageRef = "set-fotografico"
-#   weight = 4
+[[main]]
+  name = "Eventi"
+  identifier = "eventi"
+  pageRef = "eventi"
+  weight = 2
 
 [[main]]
-  name = "Set fotografico 🎄"
-  pageRef = "set-fotografico"
+  name = "Calendario"
+  parent = "eventi"
+  pageRef = "eventi"
+  weight = 1
+
+[[main]]
+  name = "Festa Biancoverde"
+  parent = "eventi"
+  pageRef = "eventi/festa-biancoverde"
   weight = 2
+
+[[main]]
+  name = "Natale 🎄"
+  parent = "eventi"
+  pageRef = "eventi/festa-natale"
+  weight = 3
+
+[[main]]
+  name = "Set fotografico"
+  parent = "eventi"
+  pageRef = "set-fotografico"
+  weight = 4
 
 [[main]]
   name = "Il parco"
