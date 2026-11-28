@@ -1,0 +1,32 @@
+{{- /*
+  Blocco principale della home: foto, i due numeri (servizi e bar), Community WhatsApp e social.
+  I dati sono in data/contatti.yaml.
+  Parametri: foto = percorso di un'immagine dentro content/ (es. img/giochi/giochi2.jpg)
+             titolo, sottotitolo = testi sulla foto
+*/ -}}
+{{- $c := site.Data.contatti -}}
+<div class="ac-g not-prose">
+  {{- with .Get "foto" }}
+  {{- $img := $.Page.Resources.GetMatch . | default (site.Home.Resources.GetMatch .) -}}
+  <div class="ac-hero">
+    {{- if $img }}{{ $r := $img.Fill "1400x560 webp Center q78" }}<img src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="Il giardino dell'Atletica Castello" class="nozoom">{{ end }}
+    <div><h2>{{ $.Get "titolo" }}</h2>{{ with $.Get "sottotitolo" }}<p>{{ . }}</p>{{ end }}</div>
+  </div>
+  {{- end }}
+
+  <div class="ac-call">
+    {{- range slice $c.servizi $c.bar }}
+    {{- $n := partial "ac/tel.html" .tel }}
+    <a href="tel:+{{ $n }}"><b>{{ .etichetta }}</b><strong>{{ partial "icon.html" "phone" }} {{ .tel }}</strong><small>{{ .dettaglio }}</small></a>
+    {{- end }}
+  </div>
+
+  {{- with $c.community }}
+  <div class="ac-community">
+    <span class="ac-cw">{{ partial "icon.html" "whatsapp" }}</span>
+    <div><b>{{ .titolo }}</b><p>{{ .testo }}</p><a class="ac-btn ac-wa-btn" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" "whatsapp" }} Unisciti alla Community</a></div>
+  </div>
+  {{- end }}
+
+  <div class="ac-socialrow"><span>Seguici sui social</span>{{ partial "ac/social.html" $c.social }}</div>
+</div>

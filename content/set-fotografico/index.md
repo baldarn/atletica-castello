@@ -10,7 +10,7 @@ showEdit: false
 sharingLinks: ["whatsapp", "facebook", "telegram", "email"]
 # Indirizzo della Web App di Google Apps Script (vedi tools/prenotazioni/README.md).
 # Finché è vuoto la pagina mostra "Le prenotazioni apriranno a breve".
-scriptUrl: ""
+scriptUrl: "https://script.google.com/macros/s/AKfycbx1XDBcAyAbyA79FBN8peStWFRlrL-p9Ora2sJboSZyUt8FusDrdQPPuJX0GDsQ76Cl4g/exec"
 ---
 
 ## Sabato 19 dicembre: il set fotografico di Natale all'Atletica Castello 📸
@@ -32,8 +32,6 @@ Per informazioni chiamaci al [{{< icon "phone" >}} 353 4937251](tel:3534937251) 
 ## Dove siamo
 
 Società Atletica Castello – Oasi Biancoverde, Via Reginaldo Giuliani 518, Firenze
-
-{{< mappa indirizzo="Via Reginaldo Giuliani 518, 50141 Firenze" titolo="Società Atletica Castello – Oasi Biancoverde" >}}
 
 [Apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)
 

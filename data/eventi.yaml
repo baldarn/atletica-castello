@@ -1,0 +1,282 @@
+# Calendario eventi mostrato nella pagina /eventi/.
+# Ogni evento:
+#   data:        giorno di inizio (AAAA-MM-GG)
+#   fine:        (facoltativo) ultimo giorno, per eventi di più giorni
+#   orario:      (facoltativo) testo libero, es. "dalle 19.30"
+#   titolo:      nome dell'evento
+#   descrizione: due righe (testo del post)
+#   locandina:   (facoltativo) file in content/eventi/locandine/, es. "natale-2026.jpg"
+#   link:        (facoltativo) pagina del sito o post Instagram
+# Gli eventi con data passata finiscono da soli in "Eventi passati" alla pubblicazione successiva.
+# Fonte: post di @atleticacastello.biancoverde e @castellochannel (aggiornato a novembre 2026).
+
+- data: 2026-01-06
+  orario: "dalle 16.00"
+  titolo: "Festa della Befana 🧹"
+  descrizione: "Pomeriggio con la Befana: animazione con caccia al tesoro, musica e teatrino, una calza per ogni bambino prenotato e aperitivo a seguire."
+  locandina: "befana-2026.jpg"
+  link: "https://www.instagram.com/p/DSclXg8CMXR/"
+
+- data: 2026-02-08
+  orario: "dalle 16.00, ingresso gratuito"
+  titolo: "Carnevale in giardino 🎭"
+  descrizione: "Pomeriggio di festa all'Oasi Biancoverde con sfilata e premi per le mascherine più belle, merenda golosa e bar aperto."
+  locandina: "carnevale-2026.jpg"
+  link: "https://www.instagram.com/p/DUSonECiFA7/"
+
+- data: 2026-02-15
+  titolo: "Giro gastronomico della Toscana: Non solo Mugello"
+  descrizione: "Prima tappa dei pranzi sociali all'Oasi dei Golosi, una domenica al mese alla scoperta dei piatti della tradizione toscana."
+  locandina: "giro-mugello.jpg"
+  link: "https://www.instagram.com/p/DUguLTZiFDD/"
+
+- data: 2026-03-06
+  titolo: "La Cinghialata del Castello"
+  descrizione: "Torna la cena di cinghiale, dall'antipasto al dolce. Posti limitati, prenotazione obbligatoria."
+  locandina: "cena-cinghiale.jpg"
+  link: "https://www.instagram.com/p/DVWJLZ5CC5u/"
+
+- data: 2026-03-08
+  orario: "dalle 9.00"
+  titolo: "Un Giardino tra i Giardini"
+  descrizione: "Colazione al bar, visita guidata gratuita al giardino e al centro buddista Soka Gakkai, poi pranzo toscano con la seconda tappa del giro gastronomico, «L'Altro Chianti»."
+  locandina: "giardino-tra-giardini.jpg"
+  link: "https://www.instagram.com/p/DVgL6v3iOYQ/"
+
+- data: 2026-03-21
+  orario: "ore 16.00"
+  titolo: "Laboratorio di Primavera: salviamo le api 🐝"
+  descrizione: "Storia con il teatro Kamishibai sulle api e laboratorio di «bombe di semi» per i piccoli guardiani della biodiversità."
+  locandina: "laboratorio-api.jpg"
+  link: "https://www.instagram.com/p/DVn_yClCIJP/"
+
+- data: 2026-03-28
+  orario: "16.00 – 20.00"
+  titolo: "Burraco in compagnia ♠️"
+  descrizione: "Torneo di burraco, poi cena insieme e premiazione. Riservato a soci e tesserati."
+  locandina: "burraco-marzo.jpg"
+  link: "https://www.instagram.com/p/DWKFIs6CKt6/"
+
+- data: 2026-04-04
+  orario: "16.00 – 20.00"
+  titolo: "Burraco in compagnia ♣️"
+  descrizione: "Secondo pomeriggio di torneo di burraco, con cena insieme e premiazione. Riservato a soci e tesserati."
+  locandina: "burraco-aprile.jpg"
+  link: "https://www.instagram.com/p/DWizHbBiOWD/"
+
+- data: 2026-04-12
+  orario: "ritrovo alle 9.00 a Quinto Alto"
+  titolo: "Giro gastronomico: L'Acqua dello Zambra"
+  descrizione: "Terza tappa del giro gastronomico: trekking nei dintorni di Castello e pranzo sociale all'Oasi dei Golosi."
+  locandina: "acqua-zambra.jpg"
+  link: "https://www.instagram.com/p/DWZa9-1DR84/"
+
+- data: 2026-04-19
+  orario: "ore 16.00"
+  titolo: "Grande caccia alle uova 🥚"
+  descrizione: "Secondo laboratorio di primavera: i piccoli esploratori cercano nel giardino le uova delle tre galline di Castello."
+  locandina: "caccia-uova.jpg"
+  link: "https://www.instagram.com/p/DW35GKJCDXM/"
+
+- data: 2026-05-05
+  fine: 2026-05-26
+  orario: "tutti i martedì di maggio, dalle 17.00"
+  titolo: "Merenda e letture per bambini 📚"
+  descrizione: "Merenda con frutta fresca e succo, poi letture di albi illustrati in giardino per bambini da 0 a 6 anni."
+  locandina: "letture-bambini.jpg"
+  link: "https://www.instagram.com/p/DXt2uaeiOhv/"
+
+- data: 2026-05-08
+  orario: "ore 20.00"
+  titolo: "AperiDisPensa 🎶"
+  descrizione: "Si aprono i venerdì di maggio con DisPensa Musicale: musica live e aperitivo al bar dell'Atletica, pizza e bevuta a 15 €."
+  locandina: "venerdi-maggio.jpg"
+  link: "https://www.instagram.com/p/DX6wF6ZiLoI/"
+
+- data: 2026-05-10
+  orario: "dalle 13.00"
+  titolo: "Musica dell'anima: Magia di Versilia"
+  descrizione: "Quarta tappa del giro gastronomico: pranzo, visita guidata alla chiesa di San Michele a Castello e concerto alle 17."
+  locandina: "magia-versilia.jpg"
+  link: "https://www.instagram.com/p/DXWzDZsCGjC/"
+
+- data: 2026-05-17
+  orario: "turni alle 16.00 e alle 17.00"
+  titolo: "Laboratorio di Primavera: sapone di lana 🧼"
+  descrizione: "Ultimo laboratorio di primavera: ogni bambino crea la sua saponetta con la lana cardata colorata."
+  locandina: "laboratorio-saponetta.jpg"
+  link: "https://www.instagram.com/p/DXZPey0iF7f/"
+
+- data: 2026-05-22
+  orario: "dalle 19.00"
+  titolo: "Inaugurazione del Bar dell'Atletica Castello 🍹"
+  descrizione: "Festa per la nuova apertura del bar: aperitivo con buffet e musica dal vivo con gli Elixir (rinviata dal 15 maggio per maltempo)."
+  locandina: "inaugurazione-bar.jpg"
+  link: "https://www.instagram.com/p/DYdstjPIswh/"
+
+- data: 2026-05-29
+  orario: "ore 20.30"
+  titolo: "Sarabanda & Karaoke Night 🎤"
+  descrizione: "Quiz musicale e karaoke al bar dell'Atletica con DisPensa Musicale, tra sfide, premi e canzoni da cantare insieme."
+  locandina: "sarabanda-karaoke.jpg"
+  link: "https://www.instagram.com/p/DYxrPFJoMJR/"
+
+- data: 2026-06-13
+  fine: 2026-06-28
+  orario: "tutte le sere"
+  titolo: "37ª Festa Biancoverde 💚🤍"
+  descrizione: "Due settimane di cucina toscana, pizza, musica live, tornei sportivi, spettacoli, teatro e incontri per tutte le età."
+  locandina: "festa-biancoverde-2026.jpg"
+  link: "/eventi/festa-biancoverde/"
+
+- data: 2026-07-04
+  fine: 2026-07-07
+  titolo: "Mondiali 2026 sul maxischermo ⚽"
+  descrizione: "Gli ottavi di finale dei Mondiali all'aperto in giardino, con il menu tifosi pizza e birra a 14 €."
+  locandina: "mondiali.jpg"
+  link: "https://www.instagram.com/p/DaX12bIoNyW/"
+
+- data: 2026-07-09
+  titolo: "Apericena Biancoverde"
+  descrizione: "Grigliata, fritto misto, birra alla spina, pizza e cocktail al bar dell'Atletica, con Francia–Marocco in diretta."
+  locandina: "apericena-biancoverde.jpg"
+  link: "https://www.instagram.com/p/DafeHrdN8Xt/"
+
+- data: 2026-07-17
+  titolo: "Serata di ballo con Silvano Blues DJ 💃"
+  descrizione: "Musica per tutti i gusti e pista da ballo all'aperto, con aperitivo e pizza al bar per tutta la sera."
+  locandina: "ballo-luglio.jpg"
+  link: "https://www.instagram.com/p/Dai1kz5nFKi/"
+
+- data: 2026-07-23
+  titolo: "Aperitivo e musica live con la Vintage Band"
+  descrizione: "Aperitivo e pizza al bar dell'Atletica con la Vintage Band sul palco, nello spazio all'aperto del giardino."
+  locandina: "vintage-band.jpg"
+  link: "https://www.instagram.com/p/Da9tZQdnNvo/"
+
+- data: 2026-07-26
+  titolo: "Cena sotto le stelle 🔭"
+  descrizione: "Cena all'aperto con la pizza del bar e osservazione gratuita della luna al telescopio, prima, durante e dopo cena."
+  locandina: "cena-sotto-le-stelle.jpg"
+  link: "https://www.instagram.com/p/DbLllCfKI7h/"
+
+- data: 2026-07-28
+  orario: "cena alle 20.00, ballo dalle 21.00"
+  titolo: "Rime… pescate! 🐟"
+  descrizione: "Cena di pesce all'Atletica Castello e poi tutti all'Arena Centrale per una serata di ballo con Silvano Blues DJ."
+  locandina: "rime-pescate.jpg"
+  link: "https://www.instagram.com/p/DbDapZYoHcb/"
+
+- data: 2026-08-01
+  titolo: "Agosto all'ombra della Crusca: Cocomero & Crepes 🍉"
+  descrizione: "Serata d'estate al bar dell'Atletica con cocomero, crepes e musica live."
+  locandina: "agosto-crusca.jpg"
+  link: "https://www.instagram.com/p/Da-9YT_Cqge/"
+
+- data: 2026-08-08
+  titolo: "Agosto all'ombra della Crusca: Sangria & Paella 🥘"
+  descrizione: "Serata d'estate al bar dell'Atletica con sangria, paella e musica live."
+  locandina: "agosto-crusca.jpg"
+  link: "https://www.instagram.com/p/Da-9YT_Cqge/"
+
+- data: 2026-08-15
+  titolo: "Agosto all'ombra della Crusca: Cocomero & Crepes 🍉"
+  descrizione: "Ferragosto al bar dell'Atletica con cocomero, crepes e musica live."
+  locandina: "agosto-crusca.jpg"
+  link: "https://www.instagram.com/p/Da-9YT_Cqge/"
+
+- data: 2026-08-22
+  titolo: "Agosto all'ombra della Crusca: Sangria & Paella 🥘"
+  descrizione: "Ultima serata d'agosto al bar dell'Atletica con sangria, paella e musica live."
+  locandina: "agosto-crusca.jpg"
+  link: "https://www.instagram.com/p/Da-9YT_Cqge/"
+
+- data: 2026-09-05
+  orario: "17.00 – 19.00, ingresso libero"
+  titolo: "Open Day Sport 🏃"
+  descrizione: "Prove gratuite di tutti i nostri sport per bambini, ragazzi e adulti: atletica, calcio, ritmica, pattinaggio, basket, pallavolo, Qi Gong e ginnastica adulti."
+  locandina: "open-day-sport.jpg"
+  link: "https://www.instagram.com/p/DclVJyaIpb5/"
+
+- data: 2026-09-07
+  orario: "apericena alle 19.00, sfilata alle 21.00"
+  titolo: "Festa della Rificolona 🏮"
+  descrizione: "Apericena per grandi e piccini e sfilata delle rificolone in giardino, con premio per le tre più belle."
+  locandina: "rificolona.jpg"
+  link: "https://www.instagram.com/p/Dcilfx9oDC0/"
+
+- data: 2026-09-11
+  fine: 2026-09-12
+  titolo: "Sagra del Tortello mugellano"
+  descrizione: "Due serate di buon cibo dopo la Festa Biancoverde, con il parco e le sue attrazioni e il bar sempre aperto."
+  locandina: "sagra-tortello.jpg"
+  link: "https://www.instagram.com/p/Da56t8iI3X-/"
+
+- data: 2026-09-18
+  orario: "dalle 19.45"
+  titolo: "Morsi & Sorsi: bisteccata di fine estate 🥩"
+  descrizione: "Carne alla brace tagliata e pesata davanti a te, antipasti toscani e vini alla carta. Sconto del 10% per i soci."
+  locandina: "bisteccata.jpg"
+  link: "https://www.instagram.com/p/DdQlu32oJNB/"
+
+- data: 2026-10-09
+  fine: 2026-10-11
+  orario: "dalle 19.30"
+  titolo: "Festa della Birra 🍻"
+  descrizione: "Tre serate bavaresi con birra, stinco, würstel, patatine, crauti, spätzle e strudel."
+  locandina: "festa-birra.jpg"
+  link: "https://www.instagram.com/p/DeGv1pGF80P/"
+
+- data: 2026-10-11
+  orario: "ore 13.00"
+  titolo: "Giro gastronomico: Semplicemente Maremma"
+  descrizione: "Quinta tappa del giro gastronomico della Toscana: crostoni del buttero, acquacotta, scottiglia e sfratto di Pitigliano."
+  locandina: "ottobre-2026.jpg"
+  link: "https://www.instagram.com/p/Ddv_4m9KPwx/"
+
+- data: 2026-10-24
+  orario: "ore 19.30"
+  titolo: "Sua Maestà il Risotto 🍚"
+  descrizione: "Cena con quattro degustazioni di risotto tra tradizione, creatività e follia, dall'antipasto al budino di riso."
+  locandina: "risotto.jpg"
+  link: "https://www.instagram.com/p/DeWZSR4gUKm/"
+
+- data: 2026-10-30
+  orario: "ore 19.00"
+  titolo: "Trasportati da Pinocchio 🎭"
+  descrizione: "Lettura teatrale di Massimo Petri nel giardino, per i 200 anni dalla nascita di Collodi, e a seguire buffet ispirato all'Osteria del Gambero Rosso."
+  locandina: "pinocchio.jpg"
+  link: "https://www.instagram.com/p/DeY9xIiot5n/"
+
+- data: 2026-10-31
+  orario: "15.00 – 20.00"
+  titolo: "Festa di Halloween 🎃"
+  descrizione: "Mostruose e stravaganti animazioni in giardino e all'Oasi dei Golosi, con giropizza e bevute da brivido."
+  locandina: "ottobre-2026.jpg"
+  link: "https://www.instagram.com/p/Ddv_4m9KPwx/"
+
+- data: 2026-11-15
+  orario: "partenza alle 9.30"
+  titolo: "54ª Tre Ville – Trofeo Ugo Chiavacci 🏃"
+  descrizione: "Gara competitiva di 11 km e passeggiata di 6 km tra i parchi delle Ville Medicee, aperte gratis la mattina. Dopo la corsa, pranzo in sede."
+  locandina: "tre-ville.jpg"
+  link: "https://www.instagram.com/p/DfpmM3fiII5/"
+
+- data: 2026-11-22
+  orario: "ritrovo alle 9.00 al bar"
+  titolo: "Colori d'autunno 🍂"
+  descrizione: "Camminata tra i colori del bosco e pranzo d'autunno con polenta, castagne e vin novo."
+  locandina: "colori-autunno.jpg"
+  link: "https://www.instagram.com/p/DfZgoZ3AbgL/"
+
+- data: 2026-12-19
+  orario: "10.00 – 13.00 e 14.00 – 17.00, turni da 20 minuti su prenotazione"
+  titolo: "Set fotografico di Natale 📸"
+  descrizione: "All'Oasi Biancoverde un angolo con albero, luci e decorazioni per una foto ricordo con la famiglia, i bambini, gli amici… anche a quattro zampe."
+  link: "/set-fotografico/"
+
+- data: 2026-12-19
+  orario: "ore 19.30, Tendone 1"
+  titolo: "Cena di Natale 🍽️"
+  descrizione: "La cena di Natale all'Oasi Biancoverde, con l'animazione di Maga Nuvola dalle 20 alle 22 e l'estrazione della Lotteria di Natale. Menù e prenotazioni in arrivo."
+  link: "/cena-di-natale/"

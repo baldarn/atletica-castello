@@ -1,0 +1,24 @@
+{{- $mesi := slice "gen" "feb" "mar" "apr" "mag" "giu" "lug" "ago" "set" "ott" "nov" "dic" -}}
+{{- $page := .page -}}
+<div class="ac-g not-prose">
+<ul class="ac-cal">
+  {{- range .eventi }}
+  {{- $d := time .data }}{{ $f := time (.fine | default .data) -}}
+  <li class="{{ if $.passati }}ac-past{{ end }}">
+    <div class="ac-date"><b>{{ $d.Day }}</b><span>{{ index $mesi (sub (int $d.Month) 1) }}</span>{{ if ne $d $f }}<small>→ {{ $f.Day }} {{ index $mesi (sub (int $f.Month) 1) }}</small>{{ end }}</div>
+    <div class="ac-ev">
+      <div>
+        <h3>{{ with .link }}<a href="{{ . }}" style="color:inherit">{{ end }}{{ .titolo }}{{ with .link }}</a>{{ end }}</h3>
+        {{ with .orario }}<div class="ac-when">{{ . }}</div>{{ end }}
+        {{ with .descrizione }}<p>{{ . }}</p>{{ end }}
+        {{ with .link }}<a class="ac-chip" href="{{ . }}">Dettagli ›</a>{{ end }}
+      </div>
+      {{- with .locandina }}{{ with $page.Resources.GetMatch (print "locandine/" .) }}
+      {{- $t := .Resize "320x webp q75" }}{{ $big := .Fit "1600x1600 webp q82" }}
+      <img src="{{ $t.RelPermalink }}" data-zoom-src="{{ $big.RelPermalink }}" alt="Locandina" loading="lazy">
+      {{- end }}{{ end }}
+    </div>
+  </li>
+  {{- end }}
+</ul>
+</div>

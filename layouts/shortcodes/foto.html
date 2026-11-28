@@ -1,0 +1,20 @@
+{{- /*
+  Galleria di foto ridimensionate automaticamente.
+  Uso: {{< foto "img/*.jpg" >}} cerca le immagini nella cartella della pagina.
+       {{< foto src="/img/giochi/*.jpg" >}} cerca tra le immagini della home (cartella content/).
+       {{< foto pagina="/calcetto" src="img/*.gif" >}} usa le immagini di un'altra pagina.
+  intere="si" mostra le immagini senza ritagliarle (utile per le locandine).
+  Le foto si aprono a schermo intero con un clic.
+*/ -}}
+{{- $pat := "" -}}
+{{- $intere := false -}}
+{{- if .IsNamedParams }}{{ $pat = .Get "src" }}{{ $intere = eq (.Get "intere") "si" }}{{ else }}{{ $pat = .Get 0 }}{{ end -}}
+{{- $res := slice -}}
+{{- with .Get "pagina" }}{{ $res = (site.GetPage .).Resources.Match $pat }}
+{{- else }}{{ if hasPrefix $pat "/" }}{{ $res = site.Home.Resources.Match (strings.TrimPrefix "/" $pat) }}{{ else }}{{ $res = .Page.Resources.Match $pat }}{{ end }}{{ end -}}
+<div class="ac-g not-prose"><div class="ac-gal{{ if $intere }} ac-gal-intere{{ end }}">
+{{- range $res }}
+  {{- $t := cond $intere (.Resize "900x webp q75") (.Fill "600x450 webp Center q72") }}{{ $big := .Fit "1600x1600 webp q80" }}
+  <img src="{{ $t.RelPermalink }}" data-zoom-src="{{ $big.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" loading="lazy" alt="{{ .Title | default .Name }}">
+{{- end }}
+</div></div>

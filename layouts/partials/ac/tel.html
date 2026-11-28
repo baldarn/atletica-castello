@@ -1,0 +1,4 @@
+{{- /* Cifre di un numero italiano con prefisso 39, es. "353 493 7251" -> "393534937251" */ -}}
+{{- $n := replaceRE `[^0-9]` "" . -}}
+{{- if eq (len $n) 10 }}{{ $n = print "39" $n }}{{ end -}}
+{{- return $n -}}

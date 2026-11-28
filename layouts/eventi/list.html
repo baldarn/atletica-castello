@@ -1,0 +1,46 @@
+{{- /* Pagina Eventi: le due feste principali in evidenza e il calendario dell'anno da data/eventi.yaml. */ -}}
+{{ define "main" }}
+{{ if .Site.Params.list.showHero | default false }}{{ partial (print "partials/hero/" .Site.Params.list.heroStyle ".html") . }}{{ end }}
+<header><h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1></header>
+<section class="prose mt-4 max-w-full dark:prose-invert">
+  <div class="max-w-prose">{{ .Content }}</div>
+  <div class="ac-g not-prose">
+    <div class="ac-feat">
+      {{- range .Pages.ByWeight }}
+      {{- $img := .Resources.GetMatch "featured*" }}
+      <a href="{{ .RelPermalink }}" class="{{ .Params.classe }}">
+        {{- if $img }}{{ $r := $img.Fill "800x420 webp Center q70" }}<img src="{{ $r.RelPermalink }}" alt="" class="nozoom">{{ end }}
+        <span>{{ with .Params.conto }}<span class="ac-count" data-conto="{{ (time .).Format "2006-01-02" }}" hidden></span>{{ end }}<b>{{ .Title }}</b><small>{{ .Summary | plainify }}</small></span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+
+  {{- $anno := now.Year -}}
+  {{- $tutti := sort (site.Data.eventi | default slice) "data" -}}
+  {{- $prossimi := slice }}{{ $passati := slice -}}
+  {{- range $tutti }}
+    {{- $fine := time (.fine | default .data) -}}
+    {{- if ge ($fine.AddDate 0 0 1).Unix now.Unix }}{{ $prossimi = $prossimi | append . }}
+    {{- else if eq (time .data).Year $anno }}{{ $passati = $passati | append . }}{{ end -}}
+  {{- end }}
+
+  <h2 id="prossimi" class="ac-h2">{{ partial "icon.html" "calendar" }} Prossimi eventi</h2>
+  {{- if $prossimi }}{{ partial "ac/calendario.html" (dict "eventi" $prossimi "page" . "passati" false) }}
+  {{- else }}<p>Nuovi eventi in arrivo: seguici sui social o entra nella Community WhatsApp per non perderli.</p>{{ end }}
+
+  {{- with $passati }}
+  <h2 id="passati">Eventi passati del {{ $anno }}</h2>
+  {{ partial "ac/calendario.html" (dict "eventi" (sort . "data" "desc") "page" $ "passati" true) }}
+  {{- end }}
+</section>
+<script>
+document.querySelectorAll('[data-conto]').forEach(function (el) {
+  var d = new Date(el.dataset.conto + 'T00:00:00'), oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+  var g = Math.round((d - oggi) / 864e5);
+  if (g > 1) { el.textContent = 'tra ' + g + ' giorni'; el.hidden = false; }
+  else if (g === 1) { el.textContent = 'domani!'; el.hidden = false; }
+  else if (g === 0) { el.textContent = 'oggi!'; el.hidden = false; }
+});
+</script>
+{{ end }}

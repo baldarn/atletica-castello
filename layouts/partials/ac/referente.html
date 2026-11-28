@@ -1,0 +1,7 @@
+{{- /* Un numero di telefono con link chiamata e, se previsto, WhatsApp. Riceve una mappa con tel, whatsapp, nome. */ -}}
+{{- $n := partial "ac/tel.html" .tel -}}
+<span class="ac-ref">
+  {{- with .nome }}<span class="ac-ref-nome">{{ . }}</span>{{ end -}}
+  <a class="ac-chip" href="tel:+{{ $n }}">{{ partial "icon.html" "phone" }}<span>{{ .tel }}</span></a>
+  {{- if .whatsapp }}<a class="ac-chip ac-wa" href="https://wa.me/{{ $n }}" target="_blank" rel="noopener" aria-label="WhatsApp {{ .tel }}">{{ partial "icon.html" "whatsapp" }}<span>WhatsApp</span></a>{{ end -}}
+</span>

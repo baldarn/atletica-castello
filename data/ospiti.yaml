@@ -1,0 +1,38 @@
+# Sezione "Ospitiamo anche" in fondo alla pagina "I nostri sport":
+# attività di altre società o istruttori che si svolgono nella nostra sede.
+# locandina = file dentro content/sport/ (mostrato col pulsante "Info").
+
+titolo: "Ospitiamo anche"
+testo: "Nella nostra sede trovano casa anche attività di altre società e istruttori."
+
+voci:
+  - titolo: "Pattinaggio"
+    sottotitolo: "con la società Bencivenga ASD"
+    emoji: "🛼"
+    testo: "Vuoi imparare a pattinare? Si parte da zero! Le nostre prove gratuite sono pensate per bambini e bambine che vogliono avvicinarsi al mondo del pattinaggio in modo divertente, sicuro e senza pressioni. Tra giochi, sorrisi e nuove amicizie, impareremo insieme i primi passi… o meglio, le prime rotelle!"
+    orari:
+      - "Allenamenti il sabato all'Atletica Castello"
+      - "Bambini e bambine da 5 a 12 anni, prima prova gratuita"
+      - "Se non hai i pattini te li prestiamo noi"
+    referenti:
+      - nome: "Dani"
+        tel: "351 675 3527"
+    social:
+      - icona: instagram
+        nome: "@bencivenga_pattinaggio_firenze"
+        url: "https://www.instagram.com/bencivenga_pattinaggio_firenze/"
+    locandina: "ospiti/pattinaggio.jpg"
+
+  - titolo: "Qi Gong e T'ai Chi Chuan"
+    sottotitolo: "con Patricia Müller"
+    emoji: "☯️"
+    testo: "Presso la sede potete provare la ginnastica cinese della salute con Patricia Müller, allieva diretta del M° Gia Fu Feng. Ideale per tutte le età."
+    orari:
+      - "Lunedì 19.00 – 20.00 · 2° livello"
+      - "Giovedì 19.00 – 20.00 · 1° livello"
+      - "Lezione di prova gratuita, nella sede di via Reginaldo Giuliani 518"
+    referenti:
+      - nome: "Per prenotare la prova"
+        tel: "335 697 3233"
+        whatsapp: true
+    locandina: "ospiti/qigong.jpg"

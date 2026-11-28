@@ -1,0 +1,10 @@
+{{- /* Un blocco della pagina basket: {{< basket-sezione n=0 >}} usa la prima voce di "sezioni" nel front matter. */ -}}
+{{- $s := index .Page.Params.sezioni (int (.Get "n")) -}}
+<div class="ac-g not-prose">
+  <div class="ac-box">
+    <h3>{{ $s.nome }}</h3>
+    {{- with $s.descrizione }}<p style="margin:0">{{ . }}</p>{{ end }}
+    {{- range $s.referenti }}{{ partial "ac/referente.html" . }}{{ end }}
+    {{- partial "ac/social.html" $s.social }}
+  </div>
+</div>

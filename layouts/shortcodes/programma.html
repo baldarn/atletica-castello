@@ -1,0 +1,29 @@
+{{- /*
+  Programma giorno per giorno, letto dal front matter della pagina ("programma").
+  Ogni giorno: data (AAAA-MM-GG) ed eventi (ora, titolo, dettaglio, tipo, luogo facoltativo).
+  Tipi: musica, cultura, bambini, sport, spettacolo, festa, cena.
+*/ -}}
+{{- $giorni := slice "Domenica" "Lunedì" "Martedì" "Mercoledì" "Giovedì" "Venerdì" "Sabato" -}}
+{{- $mesi := slice "gennaio" "febbraio" "marzo" "aprile" "maggio" "giugno" "luglio" "agosto" "settembre" "ottobre" "novembre" "dicembre" -}}
+{{- $etichette := dict "musica" "Musica" "cultura" "Incontri" "bambini" "Bambini" "sport" "Sport" "spettacolo" "Spettacolo" "festa" "Festa" "cena" "A tavola" -}}
+{{- $usati := slice }}{{ range .Page.Params.programma }}{{ range .eventi }}{{ $usati = $usati | append .tipo }}{{ end }}{{ end -}}
+<div class="ac-g not-prose">
+  <div class="ac-legenda">{{ range $k, $v := $etichette }}{{ if in $usati $k }}<span class="ac-tipo ac-t-{{ $k }}">{{ $v }}</span>{{ end }}{{ end }}</div>
+  <div class="ac-prog">
+  {{- range .Page.Params.programma }}
+    {{- $d := time .data }}
+    <section class="ac-day">
+      <h3><span>{{ index $giorni (int $d.Weekday) }}</span> {{ $d.Day }} {{ index $mesi (sub (int $d.Month) 1) }}</h3>
+      <ul>
+        {{- range .eventi }}
+        <li>
+          <span class="ac-ora">{{ .ora }}</span>
+          <span><b>{{ .titolo }}</b>{{ with .dettaglio }}<small>{{ . }}</small>{{ end }}{{ with .luogo }}<small class="ac-luogo">📍 {{ . }}</small>{{ end }}</span>
+          <span class="ac-tipo ac-t-{{ .tipo }}">{{ index $etichette .tipo }}</span>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+  {{- end }}
+  </div>
+</div>

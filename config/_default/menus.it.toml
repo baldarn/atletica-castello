@@ -16,29 +16,77 @@
 #   weight = 1
 
 [[main]]
-  name = "Set fotografico 🎄"
-  pageRef = "set-fotografico"
+  name = "I nostri sport"
+  pageRef = "sport"
+  weight = 1
+
+# Menu Eventi. Dopo il 19 dicembre si possono togliere le sottovoci "Set fotografico" e "Cena di Natale".
+[[main]]
+  name = "Eventi"
+  identifier = "eventi"
+  pageRef = "eventi"
   weight = 2
 
 [[main]]
-  name = "Storia"
-  pageRef = "storia"
+  name = "Calendario"
+  parent = "eventi"
+  pageRef = "eventi"
+  weight = 1
+
+[[main]]
+  name = "Festa Biancoverde"
+  parent = "eventi"
+  pageRef = "eventi/festa-biancoverde"
+  weight = 2
+
+[[main]]
+  name = "Festa di Natale 🎄"
+  parent = "eventi"
+  pageRef = "eventi/festa-natale"
   weight = 3
 
 [[main]]
-  name = "Statuto"
-  pageRef = "statuto"
+  name = "Set fotografico"
+  parent = "eventi"
+  pageRef = "set-fotografico"
+  weight = 4
+
+[[main]]
+  name = "Cena di Natale"
+  parent = "eventi"
+  pageRef = "cena-di-natale"
+  weight = 5
+
+[[main]]
+  name = "Il parco"
+  pageRef = "il-parco"
+  weight = 3
+
+# "Sostienici" è una voce a sé, evidenziata come pulsante (stile in layouts/partials/extend-head.html).
+[[main]]
+  name = "Sostienici 💚"
+  identifier = "sostienici"
+  pageRef = "come sostenerci"
+  weight = 9
+
+[[main]]
+  name = "Chi siamo"
+  identifier = "chi-siamo"
+  pageRef = "storia"
   weight = 10
 
 [[main]]
-  name = "Contatti"
-  pageRef = "contatti"
-  weight = 20
+  name = "Storia"
+  parent = "chi-siamo"
+  pageRef = "storia"
+  weight = 1
 
 [[main]]
-  name = "Come sostenerci"
-  pageRef = "come sostenerci"
-  weight = 30
+  name = "Statuto"
+  parent = "chi-siamo"
+  pageRef = "statuto"
+  weight = 2
+
 
 [[main]]
   identifier = "facebook"
@@ -49,13 +97,13 @@
 [[main]]
   identifier = "instagram"
   pre = "instagram"
-  url = "https://www.instagram.com/atleticacastellochannel/"
+  url = "https://www.instagram.com/castellochannel/"
   weight = 400
 
 [[main]]
   identifier = "whatsapp"
   pre = "whatsapp"
-  url = "https://chat.whatsapp.com/D9G1y0P2NroEvCgAcDqFPQ"
+  url = "https://chat.whatsapp.com/JludabOY67rA7c75sB0ihI"
   weight = 400
 
 
