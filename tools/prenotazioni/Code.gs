@@ -28,7 +28,7 @@ var CONFIG = {
   DURATA_MINUTI: 20,
   MITTENTE: 'Società Atletica Castello',
   // email che riceve un avviso a ogni prenotazione (vuoto = nessun avviso)
-  NOTIFICA_A: '',
+  NOTIFICA_A: 'info@atleticacastello.it',
   // fuso orario usato per non accettare turni già iniziati
   FUSO_ORARIO: 'Europe/Rome'
 };
