@@ -2,7 +2,7 @@
   Shortcode "prenotazioni": calendario + orari cliccabili + modulo di prenotazione.
 
   Parametri (opzionali):
-    privacy = link all'informativa privacy (default "/informativa_privacy.pdf")
+    privacy = link all'informativa privacy (default "/privacy/", la privacy del sito)
 
   Giorni, fasce orarie e durata dei turni NON si impostano qui: la pagina li legge
   dallo script (oggetto CONFIG in tools/prenotazioni/Code.gs), così non possono divergere.
@@ -17,7 +17,7 @@
   Esempio:
     {{< prenotazioni >}}
 */}}
-{{- $privacy := .Get "privacy" | default "/informativa_privacy.pdf" -}}
+{{- $privacy := .Get "privacy" | default "/privacy/" -}}
 {{- $scriptUrl := .Page.Params.scriptUrl | default "" -}}
 {{- $turnstile := .Page.Params.turnstileSiteKey | default "" -}}
 {{- $id := printf "prenotazioni-%d" .Ordinal -}}
@@ -113,7 +113,7 @@
       <div class="prn-hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
       <div class="prn-full"><label class="prn-check"><input type="checkbox" name="privacy" required>
         <span>Ho letto l'<a href="{{ $privacy }}" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per la gestione della prenotazione. *</span></label></div>
-      <p class="prn-full prn-privacy-extra">Le prenotazioni sono salvate in un Foglio Google{{ if $turnstile }}; il modulo è protetto dalla verifica anti-robot Cloudflare Turnstile{{ end }}. Dettagli nella <a href="/privacy/" target="_blank" rel="noopener">privacy del sito</a>.</p>
+      <p class="prn-full prn-privacy-extra">Le prenotazioni sono salvate in un Foglio Google{{ if $turnstile }}; il modulo è protetto dalla verifica anti-robot Cloudflare Turnstile{{ end }}.</p>
       {{- with $turnstile }}
       <div class="prn-full"><div class="cf-turnstile" data-sitekey="{{ . }}" data-language="it" data-theme="auto" data-size="flexible" data-appearance="interaction-only"></div></div>
       {{- end }}
