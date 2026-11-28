@@ -39,7 +39,7 @@
   weight = 2
 
 [[main]]
-  name = "Natale 🎄"
+  name = "Festa di Natale 🎄"
   parent = "eventi"
   pageRef = "eventi/festa-natale"
   weight = 3

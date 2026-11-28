@@ -105,12 +105,12 @@
 </style>
 <style>
 /* Programma della festa */
-.ac-prog{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;margin:1rem 0 1.5rem}
+.ac-prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;margin:1rem 0 1.5rem}
 .ac-day{border:1px solid var(--g-line);border-radius:1rem;background:var(--card);overflow:hidden}
 .ac-day h3{margin:0!important;padding:.6rem 1rem;background:var(--g);color:#fff!important;font-size:1.1rem;font-weight:700}
 .ac-day h3 span{font-weight:400;opacity:.9}
 .ac-day ul{list-style:none!important;margin:0!important;padding:.3rem 0!important}
-.ac-day li{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:.6rem;align-items:start;padding:.55rem 1rem!important;margin:0!important;border-top:1px solid var(--g-line)}
+.ac-day li{display:grid;grid-template-columns:minmax(3.4rem,max-content) minmax(0,1fr) auto;gap:.6rem;align-items:start;padding:.55rem 1rem!important;margin:0!important;border-top:1px solid var(--g-line)}
 .ac-day li:first-child{border-top:0}
 .ac-day li::before{display:none!important}
 .ac-ora{font-weight:800;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -122,6 +122,8 @@
 .ac-t-bambini{background:#fde2ef;color:#8d1550}
 .ac-t-sport{background:#dcf5e3;color:#11612d}
 .ac-t-spettacolo{background:#ece3fb;color:#4c2391}
+.ac-t-festa{background:#fde3e3;color:#9b1c1c}
+.ac-t-cena{background:#fff1c7;color:#7a5200}
 .dark .ac-tipo{filter:brightness(.92)}
 .ac-legenda{display:flex;flex-wrap:wrap;gap:.4rem}
 .ac-day small.ac-luogo{color:var(--g);font-weight:600}
