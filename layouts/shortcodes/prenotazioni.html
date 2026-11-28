@@ -61,6 +61,7 @@
   .prn-msg { padding: .8rem 1rem; border-radius: .5rem; font-weight: 600; }
   .prn-msg.prn-err { background: #fde8e8; color: #9b1c1c; }
   .prn-msg.prn-okmsg { background: rgba(var(--color-primary-100), 1); color: rgba(var(--color-primary-900), 1); }
+  .prn-privacy-extra { margin: -.3rem 0 0 1.6rem !important; font-size: .82rem; line-height: 1.45; opacity: .8; }
   .prn-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
   @media (max-width: 640px) { .prn-form { grid-template-columns: 1fr; } .prn-card { padding: 1rem; } }
 
@@ -113,6 +114,7 @@
       <div class="prn-hp" aria-hidden="true"><label>Lascia vuoto<input type="text" name="sito" tabindex="-1" autocomplete="off"></label></div>
       <div class="prn-full"><label class="prn-check"><input type="checkbox" name="privacy" required>
         <span>Ho letto l'<a href="{{ $privacy }}" target="_blank" rel="noopener">informativa sulla privacy</a> e acconsento al trattamento dei miei dati per la gestione della prenotazione. *</span></label></div>
+      <p class="prn-full prn-privacy-extra">Le prenotazioni sono gestite con Fogli Google e Gmail{{ if $turnstile }}; il modulo è protetto dalla verifica anti-robot Cloudflare Turnstile{{ end }}. Dettagli nella <a href="/privacy/" target="_blank" rel="noopener">privacy del sito</a>.</p>
       {{- with $turnstile }}
       <div class="prn-full"><div class="cf-turnstile" data-sitekey="{{ . }}" data-language="it" data-theme="auto" data-size="flexible" data-appearance="interaction-only"></div></div>
       {{- end }}
