@@ -1,0 +1,52 @@
+# Seconda parte della home: bar, servizi della sede e "Dove siamo".
+# Per cambiare un testo, un link o una foto basta modificare questo file.
+# "locandina" (facoltativa) = immagine dentro content/ mostrata in piccolo nella scheda, ingrandibile al clic.
+
+bar:
+  titolo: "Bar dell'Atletica · Oasi dei Golosi"
+  giorni: "Venerdì, sabato e domenica"
+  orario: "17.00 – 24.00"
+  testo: "Aperitivi, merende golose e pizzeria serale, nel verde del giardino: il punto di ritrovo di tutta Castello."
+  locandina: "img/bar-orari.jpg"   # dentro content/ (pagina home)
+
+servizi:
+  - emoji: "🎪"
+    titolo: "Feste e tendostrutture"
+    testo: "Tendostrutture per compleanni, eventi privati, pranzi e cene di gruppo, con la pizzeria interna su prenotazione e il bar a disposizione."
+    locandina: "img/locandina-feste.jpg"
+    link:
+      - { testo: "Chiama 353 493 7251", url: "tel:+393534937251", icona: "phone" }
+      - { testo: "WhatsApp", url: "https://wa.me/393534937251", icona: "whatsapp" }
+  - emoji: "☀️"
+    titolo: "Centri estivi"
+    testo: "D'estate centri di avviamento allo sport per bambini e ragazzi dai 4 anni, aperti a tutti: dal lunedì al venerdì, 8.30 – 17.00. Per chi ama il pallone c'è il Camp Biancoverde."
+    link:
+      - { testo: "Centri estivi", url: "https://www.atleticacastellocalcio.it/servizi/centri-estivi/" }
+      - { testo: "Camp Biancoverde", url: "https://www.atleticacastellocalcio.it/servizi/centri-estivi-calcio/" }
+  - emoji: "🎃"
+    titolo: "Eventi a tema"
+    testo: "Feste stagionali, ricorrenze speciali e momenti di animazione per adulti e bambini, tutto l'anno."
+    link:
+      - { testo: "Calendario eventi", url: "/eventi/" }
+  - emoji: "⚽"
+    titolo: "Campo da calcetto"
+    testo: "Campo in erba sintetica da noleggiare tutto l'anno, con spogliatoi e docce."
+    link:
+      - { testo: "Prenota il campo", url: "/calcetto/" }
+  - emoji: "🌳"
+    titolo: "Il parco"
+    testo: "Un grande giardino aperto a tutti, in fondo al Viottolone della Villa Reale."
+    locandina: "img/locandina-sede.jpg"
+    spazi:
+      - "🛝 Area giochi per i più piccoli"
+      - "🚲 Spazi per i ragazzi"
+      - "🏋️ Area fitness all'aperto"
+      - "🏀 Campo da basket libero (anche per pattinare 🛼)"
+      - "🤍💚 Ampio prato per correre, giocare o rilassarsi"
+    link:
+      - { testo: "Guarda le foto del parco", url: "/il-parco/" }
+
+dove:
+  nome: "Società Atletica Castello"
+  indirizzo: "Via Reginaldo Giuliani 518, 50141 Firenze"
+  maps: "https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze"

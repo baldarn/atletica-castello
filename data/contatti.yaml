@@ -2,14 +2,14 @@
 # Per cambiare un numero o un link basta modificare questo file.
 
 servizi:
-  etichetta: "Prenotazioni e servizi"
-  dettaglio: "Feste, tendostrutture, campo da calcio, informazioni"
+  etichetta: "Prenotazioni dei servizi e informazioni"
+  dettaglio: "Affitto tendostrutture, campo da calcio"
   tel: "353 493 7251"
   whatsapp: true
 
 bar:
-  etichetta: "Bar Oasi dei Golosi"
-  dettaglio: "Aperitivi, merende, prenotazioni al bar"
+  etichetta: "Prenotazione Bar - Oasi dei Golosi"
+  dettaglio: "Aperitivi, merende, pizzeria"
   tel: "393 546 4718"
   whatsapp: false
 
@@ -21,19 +21,22 @@ community:
   url: "https://chat.whatsapp.com/JludabOY67rA7c75sB0ihI"
 
 # Canali social generali (le sezioni sportive hanno i loro nella pagina Sport).
+#   @castellochannel             → canale ufficiale dell'Atletica Castello (tutte le sezioni)
+#   @atleticacastello.biancoverde → sede, giardino ed eventi all'Oasi Biancoverde
+#   @atleticacastello_bar         → bar dell'Atletica Castello
 social:
+  - nome: "Castello Channel"
+    icona: instagram
+    url: "https://www.instagram.com/castellochannel/"
   - nome: "Sede e giardino"
     icona: instagram
-    url: "https://www.instagram.com/atleticacastellochannel/"
+    url: "https://www.instagram.com/atleticacastello.biancoverde/"
   - nome: "Sede e giardino"
     icona: facebook
     url: "https://www.facebook.com/profile.php?id=61567972485739"
-  - nome: "Atletica Castello Biancoverde"
+  - nome: "Bar dell'Atletica"
     icona: instagram
-    url: "https://www.instagram.com/atleticacastello.biancoverde/"
-  # - nome: "Bar Oasi dei Golosi"
-  #   icona: instagram
-  #   url: ""
+    url: "https://www.instagram.com/atleticacastello_bar/"
 
 indirizzo: "Via Reginaldo Giuliani 518, 50141 Firenze"
 maps: "https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze"

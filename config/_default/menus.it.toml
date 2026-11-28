@@ -20,6 +20,7 @@
   pageRef = "sport"
   weight = 1
 
+# Menu Eventi. Dopo il 19 dicembre si possono togliere le sottovoci "Set fotografico" e "Cena di Natale".
 [[main]]
   name = "Eventi"
   identifier = "eventi"
@@ -51,9 +52,22 @@
   weight = 4
 
 [[main]]
+  name = "Cena di Natale"
+  parent = "eventi"
+  pageRef = "cena-di-natale"
+  weight = 5
+
+[[main]]
   name = "Il parco"
   pageRef = "il-parco"
   weight = 3
+
+# "Sostienici" è una voce a sé, evidenziata come pulsante (stile in layouts/partials/extend-head.html).
+[[main]]
+  name = "Sostienici 💚"
+  identifier = "sostienici"
+  pageRef = "come sostenerci"
+  weight = 9
 
 [[main]]
   name = "Chi siamo"
@@ -73,11 +87,6 @@
   pageRef = "statuto"
   weight = 2
 
-[[main]]
-  name = "Come sostenerci"
-  parent = "chi-siamo"
-  pageRef = "come sostenerci"
-  weight = 3
 
 [[main]]
   identifier = "facebook"
@@ -88,7 +97,7 @@
 [[main]]
   identifier = "instagram"
   pre = "instagram"
-  url = "https://www.instagram.com/atleticacastellochannel/"
+  url = "https://www.instagram.com/castellochannel/"
   weight = 400
 
 [[main]]

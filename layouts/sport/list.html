@@ -1,4 +1,4 @@
-{{- /* Pagina "I nostri sport": presentazione e una scheda per sezione. Le sezioni con "esterno" portano direttamente al loro sito. */ -}}
+{{- /* Pagina "I nostri sport": presentazione, una scheda per sezione in ordine alfabetico (le sezioni con "esterno" portano al loro sito) e le attività ospitate da data/ospiti.yaml. */ -}}
 {{ define "main" }}
 {{ if .Site.Params.list.showHero | default false }}{{ partial (print "partials/hero/" .Site.Params.list.heroStyle ".html") . }}{{ end }}
 <header>
@@ -8,7 +8,7 @@
   <div class="max-w-prose">{{ .Content }}</div>
   <div class="ac-g not-prose">
     <div class="ac-cards">
-      {{- range .Pages.ByWeight }}
+      {{- range .Pages.ByTitle }}
       {{- $href := .Params.esterno | default .RelPermalink -}}
       {{- $ext := .Params.esterno -}}
       {{- $img := .Resources.GetMatch "featured*" -}}
@@ -30,5 +30,33 @@
       {{- end }}
     </div>
   </div>
+
+  {{- with site.Data.ospiti }}{{ $sez := $ }}
+  <h2 id="ospitiamo-anche" class="ac-h2">{{ .titolo }}</h2>
+  {{ with .testo }}<p class="max-w-prose">{{ . }}</p>{{ end }}
+  <div class="ac-g not-prose">
+    <div class="ac-cards">
+      {{- range .voci }}{{ $tit := .titolo }}
+      <article class="ac-card">
+        <div class="ac-card-img" style="aspect-ratio:16/7"><span class="ac-ph">{{ .emoji }}</span></div>
+        <div class="ac-card-body">
+          <h3>{{ .titolo }}</h3>
+          {{- with .sottotitolo }}<p style="margin-top:-.35rem!important;font-weight:600;color:var(--g)">{{ . }}</p>{{ end }}
+          <p>{{ .testo }}</p>
+          {{- with .orari }}<ul style="margin:0;padding-left:1.1rem;list-style:disc;font-size:.92rem;color:var(--ink);display:grid;gap:.15rem">{{ range . }}<li style="margin:0">{{ . }}</li>{{ end }}</ul>{{ end }}
+          <div class="ac-card-foot">
+            {{- range .referenti }}{{ partial "ac/referente.html" . }}{{ end }}
+            <span class="ac-social">
+              {{- range .social }}<a class="ac-chip ac-{{ .icona }}" href="{{ .url }}" target="_blank" rel="noopener">{{ partial "icon.html" .icona }}<span>{{ .nome }}</span></a>{{ end }}
+              {{- with .locandina }}{{ partial "ac/info-btn.html" (dict "img" ($sez.Resources.GetMatch .) "alt" (print "Locandina: " $tit)) }}{{ end }}
+            </span>
+          </div>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+  {{ partial "ac/lightbox.html" . }}
+  {{- end }}
 </section>
 {{ end }}

@@ -10,8 +10,8 @@ referenti:
     whatsapp: true
 social:
   - icona: instagram
-    nome: "@ginnasticaritmicacastello"
-    url: "https://www.instagram.com/ginnasticaritmicacastello/"
+    nome: "@atleticacastello_ritmica"
+    url: "https://www.instagram.com/atleticacastello_ritmica/"
 ---
 
 La ginnastica ritmica è una delle sezioni più numerose dell'Atletica Castello: uno sport che unisce tecnica, musica ed espressività, con corsi per bambine e ragazze di tutte le età.

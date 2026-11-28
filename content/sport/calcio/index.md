@@ -10,4 +10,8 @@ _build:
 referenti:
   - tel: "347 825 7275"
     whatsapp: true
+social:
+  - icona: instagram
+    nome: "@atleticacastello_calcio"
+    url: "https://www.instagram.com/atleticacastello_calcio/"
 ---

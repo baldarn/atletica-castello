@@ -1,0 +1,83 @@
+{{- /*
+  Seconda parte della home: bar con locandina, schede dei servizi della sede e "Dove siamo" con mappa.
+  I testi sono in data/sede.yaml, i numeri e l'email in data/contatti.yaml.
+  Uso: {{< home-sede >}}
+*/ -}}
+{{- $s := site.Data.sede -}}
+{{- $c := site.Data.contatti -}}
+{{- $telBar := partial "ac/tel.html" $c.bar.tel -}}
+<style>
+.hs h2{font-size:1.6rem;font-weight:800;margin:2.2rem 0 .9rem;color:var(--ink)}
+.hs h3{margin:0;font-size:1.15rem;font-weight:700;color:var(--ink)}
+.hs p{margin:0;line-height:1.5}
+.hs-kicker{font-size:.85rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--g)}
+.hs-ora{display:flex;align-items:center;gap:.45rem;font-size:clamp(1.5rem,3.6vw,2rem);font-weight:800;letter-spacing:.01em;line-height:1.1;color:var(--g)}
+.hs-loc img{display:block;width:100%;height:auto;border-radius:.6rem;margin:0!important;cursor:zoom-in;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hs-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:auto;padding-top:.3rem}
+.hs-spazi{display:flex;flex-wrap:wrap;gap:.35rem}
+.hs-spazi span{font-size:.82rem;padding:.25em .6em;border-radius:999px;background:var(--card);border:1px solid var(--g-line);color:var(--ink)}
+.hs-bar{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.2rem;align-items:center;padding:1rem;border-radius:.9rem;background:var(--card);box-shadow:inset 0 0 0 2px var(--g);margin:1rem 0}
+.hs-bar-txt{display:flex;flex-direction:column;gap:.45rem}
+.hs-bar p{color:var(--mute)}
+.hs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.9rem}
+.hs-tile{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1.1rem;border-radius:.9rem;background:var(--g-soft);border:1px solid var(--g-line)}
+.hs-tile p{color:var(--mute);font-size:.95rem}
+.hs-tile-top{display:flex;gap:.8rem;align-items:flex-start}
+.hs-tile-top>div{display:flex;flex-direction:column;gap:.5rem;flex:1;min-width:0}
+.hs-emo{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:1.35rem;box-shadow:0 0 0 2px var(--g-line);flex:none}
+.hs-tile-parco{grid-column:1/-1}
+.hs-dove{display:flex;flex-direction:column;gap:.55rem;border-radius:.9rem;background:var(--g-soft);border:1px solid var(--g-line);padding:1rem 1.1rem;margin-bottom:1rem}
+.hs-dove b{font-size:1.1rem}
+@media (max-width:640px){
+  .hs-bar{grid-template-columns:7.5rem minmax(0,1fr);gap:.9rem}
+}
+</style>
+<div class="ac-g not-prose hs">
+
+  {{- /* Bar */}}
+  <section class="hs-bar" id="orari-del-bar">
+    {{- with site.Home.Resources.GetMatch $s.bar.locandina }}{{ $t := .Resize "500x webp q80" }}{{ $big := .Fit "1600x1600 webp q85" }}
+    <div class="hs-loc"><img src="{{ $t.RelPermalink }}" data-zoom-src="{{ $big.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="Locandina del bar: {{ $s.bar.giorni }} {{ $s.bar.orario }}, telefono {{ $c.bar.tel }}" loading="lazy"></div>
+    {{- end }}
+    <div class="hs-bar-txt">
+      <span class="hs-kicker">🍸 {{ $s.bar.titolo }}</span>
+      <h3>{{ $s.bar.giorni }}</h3>
+      <strong class="hs-ora">🕔 {{ $s.bar.orario }}</strong>
+      <p>{{ $s.bar.testo }}</p>
+      <div class="hs-links"><a class="ac-chip" href="tel:+{{ $telBar }}">{{ partial "icon.html" "phone" }}<span>Prenota al {{ $c.bar.tel }}</span></a></div>
+    </div>
+  </section>
+
+  {{- /* Servizi della sede */}}
+  <h2>Conosci la nostra sede</h2>
+  <div class="hs-grid">
+    {{- range $s.servizi }}
+    {{- $tit := .titolo }}{{ $loc := false }}{{ with .locandina }}{{ $loc = site.Home.Resources.GetMatch . }}{{ end }}
+    <article class="hs-tile{{ if .spazi }} hs-tile-parco{{ end }}">
+      <div class="hs-tile-top">
+        <div>
+          <span class="hs-emo" aria-hidden="true">{{ .emoji }}</span>
+          <h3>{{ .titolo }}</h3>
+          <p>{{ .testo }}</p>
+          {{- with .spazi }}<div class="hs-spazi">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+        </div>
+      </div>
+      <div class="hs-links">{{ range .link }}<a class="ac-chip{{ if eq .icona "whatsapp" }} ac-wa{{ end }}" href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ with .icona }}{{ partial "icon.html" . }}{{ end }}<span>{{ .testo }}{{ if not .icona }} ›{{ end }}</span></a>{{ end }}
+        {{- with $loc }}{{ partial "ac/info-btn.html" (dict "img" . "alt" (print "Locandina: " $tit)) }}{{ end }}</div>
+    </article>
+    {{- end }}
+  </div>
+
+  {{- /* Dove siamo */}}
+  <h2 id="dove-siamo">Dove siamo</h2>
+  <div class="hs-dove">
+    <b>📍 {{ $s.dove.nome }}</b>
+    <span>{{ $s.dove.indirizzo }}</span>
+    <div class="hs-links">
+      <a class="ac-chip" href="{{ $s.dove.maps }}" target="_blank" rel="noopener"><span>Apri in Google Maps ›</span></a>
+      <a class="ac-chip" href="mailto:{{ $c.email }}">{{ partial "icon.html" "envelope" }}<span>{{ $c.email }}</span></a>
+    </div>
+  </div>
+  {{ partial "ac/mappa.html" (dict "indirizzo" $s.dove.indirizzo "titolo" $s.dove.nome "pagina" .Page.Path) }}
+</div>
+{{ partial "ac/lightbox.html" . }}

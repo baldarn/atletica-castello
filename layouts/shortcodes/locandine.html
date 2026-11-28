@@ -1,0 +1,58 @@
+{{- /*
+  Carosello di locandine (immagini verticali) che si scorre con le frecce, col dito o con la tastiera.
+  Clic su una locandina = ingrandimento a schermo intero.
+
+  Uso: {{< locandine src="img/musica/*" titolo="Musica e spettacoli" >}}
+       Le immagini vanno nella cartella della pagina (es. content/eventi/festa-biancoverde/img/musica/)
+       e sono mostrate in ordine di nome: per scegliere l'ordine chiamale 01-..., 02-..., ecc.
+  Se la cartella è vuota il carosello non compare sul sito (in anteprima locale c'è un promemoria).
+*/ -}}
+{{- $pat := .Get "src" | default (.Get 0) -}}
+{{- $titolo := .Get "titolo" | default "Locandine" -}}
+{{- $imgs := slice -}}
+{{- range sort (.Page.Resources.Match $pat) "Name" }}{{ if eq .ResourceType "image" }}{{ $imgs = $imgs | append . }}{{ end }}{{ end -}}
+{{- if $imgs }}
+{{- if not (.Page.Store.Get "acCarCss") }}{{ .Page.Store.Set "acCarCss" true }}
+<style>
+.ac-car{position:relative;margin:1rem 0 1.8rem}
+.ac-car-track{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:.2rem .1rem .9rem;scrollbar-width:thin;overscroll-behavior-x:contain}
+.ac-car-track:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:.6rem}
+.ac-car-item{flex:0 0 auto;width:clamp(10.5rem,40%,15rem);margin:0;scroll-snap-align:start}
+.ac-car-item img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.6rem;margin:0!important;cursor:zoom-in;box-shadow:0 2px 10px rgba(0,0,0,.12);background:var(--g-soft)}
+.ac-car-btn{position:absolute;top:calc(50% - .45rem);transform:translateY(-50%);z-index:2;width:2.6rem;height:2.6rem;border-radius:999px;border:1px solid var(--g-line);background:var(--card);color:var(--g);font-size:1.6rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ac-car-btn:hover{background:var(--g-soft)}
+.ac-car-btn[disabled]{opacity:0;pointer-events:none}
+.ac-car-prev{left:-.6rem}.ac-car-next{right:-.6rem}
+.ac-car-todo{border:2px dashed var(--g-line);border-radius:.8rem;padding:1rem;margin:1rem 0 1.8rem;color:var(--mute);font-size:.92rem}
+@media (hover:none){.ac-car-btn{display:none}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-ac-car]').forEach(function (car) {
+    var t = car.querySelector('.ac-car-track'), p = car.querySelector('.ac-car-prev'), n = car.querySelector('.ac-car-next');
+    function passo() { var f = t.querySelector('.ac-car-item'); return f ? f.getBoundingClientRect().width + 12 : 240; }
+    function agg() { p.disabled = t.scrollLeft < 4; n.disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4; }
+    p.addEventListener('click', function () { t.scrollBy({ left: -passo() }); });
+    n.addEventListener('click', function () { t.scrollBy({ left: passo() }); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { t.scrollBy({ left: passo() }); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { t.scrollBy({ left: -passo() }); e.preventDefault(); }
+    });
+    t.addEventListener('scroll', agg, { passive: true }); window.addEventListener('resize', agg); agg();
+  });
+});
+</script>
+{{- end }}
+<div class="ac-g not-prose ac-car" data-ac-car>
+  <button type="button" class="ac-car-btn ac-car-prev" aria-label="Locandina precedente">‹</button>
+  <div class="ac-car-track" tabindex="0" role="region" aria-label="{{ $titolo }}: scorri le locandine">
+    {{- range $imgs }}
+    {{- $t := .Resize "x560 webp q78" }}{{ $big := .Fit "1600x1600 webp q82" }}
+    <figure class="ac-car-item"><img src="{{ $t.RelPermalink }}" data-zoom-src="{{ $big.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" loading="lazy" alt="Locandina: {{ $titolo }}"></figure>
+    {{- end }}
+  </div>
+  <button type="button" class="ac-car-btn ac-car-next" aria-label="Locandina successiva">›</button>
+</div>
+{{- else if hugo.IsServer }}
+<div class="ac-g not-prose"><div class="ac-car-todo" style="border:2px dashed #9ccf9c;border-radius:.8rem;padding:1rem;margin:1rem 0 1.8rem;font-size:.92rem;opacity:.8">🖼️ Carosello «{{ $titolo }}» pronto: aggiungi le locandine in <code>content/{{ path.Dir .Page.File.Path }}/{{ path.Dir $pat }}/</code>. Questo promemoria compare solo nell'anteprima locale.</div></div>
+{{- end }}

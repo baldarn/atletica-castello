@@ -102,14 +102,16 @@ Salvo diversa indicazione gli eventi del palco bar iniziano alle 20.30 e quelli 
 
 {{< foto src="programma/*.webp" intere="si" >}}
 
+#### 🎶 Musica e spettacoli
+
+<!-- Locandine: mettile in content/eventi/festa-biancoverde/img/musica/ (in ordine di nome: 01-..., 02-...). -->
+{{< locandine src="img/musica/*" titolo="Musica e spettacoli" >}}
+
+#### 📚 Cultura e incontri
+
+<!-- Locandine: mettile in content/eventi/festa-biancoverde/img/cultura/ (in ordine di nome: 01-..., 02-...). -->
+{{< locandine src="img/cultura/*" titolo="Cultura e incontri" >}}
+
 ## Gli spazi della festa
 
 Si entra dall'ingresso principale in via Reginaldo Giuliani 518. Dentro il giardino trovi il **bar dell'Atletica** con il **palco bar** per la musica dal vivo, il **campo da calcio** per il torneo di calcetto, l'**arena centrale** per lo sport e gli spettacoli e lo **spazio cultura** per gli incontri. [Apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)
-
-## Le edizioni passate
-
-### 35ª edizione · 13–30 giugno 2024
-
-Sport, cultura e spettacolo ogni sera, con il torneo di pallavolo al palco centrale dal lunedì al giovedì.
-
-{{< foto "img/festa_35_*.jpg" >}}

@@ -8,6 +8,10 @@ showReadingTime: false
 referenti:
   - tel: "334 282 5028"
     whatsapp: true
+social:
+  - icona: instagram
+    nome: "@atleticacastello_pallavolo"
+    url: "https://www.instagram.com/atleticacastello_pallavolo/"
 ---
 
 La sezione pallavolo riunisce atleti, allenatori e volontari attorno alla passione per il volley.

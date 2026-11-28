@@ -1,0 +1,25 @@
+{{- /* Finestra che mostra a tutto schermo le locandine dei pulsanti "Info" (partial ac/info-btn.html). Va inclusa una volta, dopo i pulsanti. */ -}}
+<style>
+button.ac-chip{cursor:pointer;font:inherit;font-weight:600;font-size:.92rem}
+.ac-lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;overflow:visible}
+.ac-lb::backdrop{background:rgba(0,0,0,.82)}
+.ac-lb img{display:block;max-width:94vw;max-height:88vh;width:auto;height:auto;border-radius:.6rem;margin:0!important;cursor:zoom-out}
+.ac-lb button{position:absolute;top:-.9rem;right:-.9rem;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+</style>
+<dialog class="ac-lb" aria-label="Locandina">
+  <button type="button" aria-label="Chiudi">×</button>
+  <img src="data:," alt="" class="nozoom">
+</dialog>
+<script>
+(function () {
+  var d = document.querySelector('.ac-lb'); if (!d) return;
+  var img = d.querySelector('img');
+  document.querySelectorAll('[data-ac-info]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      img.src = b.dataset.acInfo; img.alt = b.dataset.acAlt || '';
+      if (d.showModal) d.showModal(); else window.open(b.dataset.acInfo, '_blank');
+    });
+  });
+  d.addEventListener('click', function () { d.close(); });
+})();
+</script>

@@ -7,7 +7,7 @@
 {{- $c := site.Data.contatti -}}
 <div class="ac-g not-prose">
   {{- with .Get "foto" }}
-  {{- $img := $.Page.Resources.GetMatch . -}}
+  {{- $img := $.Page.Resources.GetMatch . | default (site.Home.Resources.GetMatch .) -}}
   <div class="ac-hero">
     {{- if $img }}{{ $r := $img.Fill "1400x560 webp Center q78" }}<img src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="Il giardino dell'Atletica Castello" class="nozoom">{{ end }}
     <div><h2>{{ $.Get "titolo" }}</h2>{{ with $.Get "sottotitolo" }}<p>{{ . }}</p>{{ end }}</div>

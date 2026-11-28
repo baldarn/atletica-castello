@@ -6,7 +6,7 @@ showReadingTime: false
 showRelatedContent: false
 ---
 
-L'Oasi Biancoverde è il giardino dell'Atletica Castello, in fondo al Viottolone della Villa Reale di Castello: un parco aperto a tutti negli [orari del giardino](/#orari-bar-e-giardino), con spazi per i più piccoli, per i ragazzi e per chi vuole fare sport.
+L'Oasi Biancoverde è il giardino dell'Atletica Castello, in fondo al Viottolone della Villa Reale di Castello: un parco aperto a tutti negli [orari di apertura](/#orari-del-bar), con spazi per i più piccoli, per i ragazzi e per chi vuole fare sport.
 
 ## Il giardino
 
@@ -31,14 +31,20 @@ Le tendostrutture nel giardino e la sala interna climatizzata, con tavoli e panc
 
 {{< foto "img/[34]-*.jpg" >}}
 
+## Bar Oasi dei Golosi
+
+Il bar dell'Atletica, nel cuore del giardino: aperitivi, merende golose e pizzeria serale. Aperto il venerdì, il sabato e la domenica dalle 17 alle 24; per prenotare chiama il [393 546 4718](tel:+393935464718).
+
+{{< foto "img/bar*.jpg" >}}
+
 ## Campo da calcio e spogliatoi
 
 Il campo in erba sintetica si può noleggiare: tutte le informazioni nella pagina [calcetto](/calcetto/).
 
-{{< foto pagina="/calcetto" src="img/*.gif" >}}
+{{< foto pagina="/calcetto" src="img/{Panchine,Tribune,i-campi,spogliatoi_3}.gif" >}}
 
 ## La mappa del giardino
 
 {{< foto src="/img/mappa.jpg" >}}
 
-<!-- DA AGGIUNGERE: foto del bar Oasi dei Golosi. Mettile in content/il-parco/img/ e usa {{</* foto "img/bar*.jpg" */>}} -->
+<!-- DA AGGIUNGERE: foto del bar Oasi dei Golosi in content/il-parco/img/ con nomi che iniziano per "bar" (es. bar-1.jpg): compaiono da sole nella sezione del bar. -->

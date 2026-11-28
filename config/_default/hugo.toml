@@ -16,6 +16,9 @@ hasCJKLanguage = true
 buildDrafts = false
 buildFuture = false
 
+# Con molte foto e locandine la prima build (senza cache in resources/_gen) supera i 30 secondi predefiniti.
+timeout = "180s"
+
 enableEmoji = true
 
 # googleAnalytics = "TODO"

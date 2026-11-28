@@ -1,0 +1,8 @@
+{{- /*
+  Pulsante "ℹ️ Info" che apre una locandina a tutto schermo.
+  Riceve una mappa con: img (risorsa immagine), alt (testo alternativo), testo (facoltativo, default "Info").
+  Nella stessa pagina va incluso una volta anche partial "ac/lightbox.html".
+*/ -}}
+{{- with .img }}{{ $big := .Fit "1600x1600 webp q85" -}}
+<button type="button" class="ac-chip ac-info" data-ac-info="{{ $big.RelPermalink }}" data-ac-alt="{{ $.alt }}" aria-haspopup="dialog"><span aria-hidden="true">ℹ️</span><span>{{ $.testo | default "Info" }}</span></button>
+{{- end -}}

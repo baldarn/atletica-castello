@@ -17,7 +17,7 @@ programma:
       - {ora: "dalle 16.00", tipo: bambini, luogo: Bar, titolo: "Merenda di Natale", dettaglio: "Biscotti, cioccolata calda e vin brulè, con lo spettacolo gratuito dei clown Pasticca e Caramella"}
       - {ora: "18.30", tipo: bambini, luogo: Tendone 2, titolo: "Arriva Babbo Natale!", dettaglio: "Incontra Babbo Natale e consegnagli la tua letterina"}
       - {ora: "18.30", tipo: festa, luogo: Bar, titolo: "Aperitivi", dettaglio: ""}
-      - {ora: "19.30", tipo: cena, luogo: Tendone 1, titolo: "Cena di Natale", dettaglio: "Con l'animazione di Maga Nuvola dalle 20 alle 22"}
+      - {ora: "19.30", tipo: cena, luogo: Tendone 1, titolo: "Cena di Natale", dettaglio: "Con l'animazione di Maga Nuvola dalle 20 alle 22 ed estrazione della lotteria"}
       - {ora: "20.00", tipo: cena, luogo: Bar, titolo: "Cena con pizza", dettaglio: ""}
 ---
 
@@ -29,12 +29,22 @@ Sabato 19 dicembre l'Oasi Biancoverde si veste a festa: una giornata intera per 
 
 Il programma è ancora in via di definizione: per novità e aggiornamenti entra nella [Community WhatsApp](https://chat.whatsapp.com/JludabOY67rA7c75sB0ihI).
 
+🍽️ Per chiudere la giornata, la **cena di Natale** con l'animazione di Maga Nuvola ed estrazione della lotteria: [tutti i dettagli ›](/cena-di-natale/)
+
+![Locandina della Festa di Natale 2026](img/locandina-2026.jpg)
+
 ## Prenota il set fotografico
 
 Un angolo con albero, luci e decorazioni dove scattare una foto ricordo con la famiglia, i bambini, gli amici e gli amici a quattro zampe. Per evitare attese i turni sono da 20 minuti, su prenotazione.
 
 [Prenota il tuo turno ›](/set-fotografico/)
 
-## Informazioni e prenotazioni
+## Il Natale 2025
 
-Per la cena e per informazioni chiama il [353 493 7251](tel:+393534937251) o scrivi su [WhatsApp](https://wa.me/393534937251). Oasi Biancoverde, Via Reginaldo Giuliani 518, Firenze · [Apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)
+Sabato 13 dicembre 2025 la festa è cominciata nel pomeriggio con il mercatino di artigianato rionale, la merenda con biscotti, cioccolata calda e vin brulé, l'angolo delle letterine e l'arrivo a sorpresa di Babbo Natale, ed è proseguita con la cena di Natale sotto il tendone grande. Grazie a tutti gli «elfi» volontari e al CaffèLorenzo per i biscotti. Il 6 gennaio è poi arrivata la Befana, con animazione, caccia al tesoro e una calza per ogni bambino.
+
+<!-- DA COMPLETARE: altri contenuti sul Natale 2025 (in arrivo). -->
+
+## Dove siamo
+
+Oasi Biancoverde, Via Reginaldo Giuliani 518, Firenze · [Apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)
