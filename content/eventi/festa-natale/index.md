@@ -1,7 +1,7 @@
 ---
 title: "Festa di Natale"
-description: "Sabato 19 dicembre 2026 la Festa di Natale dell'Atletica Castello all'Oasi Biancoverde: shooting fotografico, mercatino, merenda, Babbo Natale, lotteria e cena con Maga Nuvola."
-summary: "Sabato 19 dicembre all'Oasi Biancoverde: shooting fotografico, mercatino, merenda, Babbo Natale, lotteria e cena."
+description: "Sabato 19 dicembre 2026 la Festa di Natale dell'Atletica Castello nella nostra sede: shooting fotografico, mercatino, merenda, Babbo Natale, lotteria e cena con Maga Nuvola."
+summary: "Sabato 19 dicembre nella sede dell'Atletica Castello: shooting fotografico, mercatino, merenda, Babbo Natale, lotteria e cena."
 weight: 20
 classe: "ac-xmas"
 conto: 2026-12-19
@@ -21,7 +21,7 @@ programma:
       - {ora: "20.00", tipo: cena, luogo: Bar, titolo: "Cena con pizza", dettaglio: ""}
 ---
 
-Sabato 19 dicembre l'Oasi Biancoverde si veste a festa: una giornata intera per scambiarsi gli auguri con soci, atleti e famiglie, dallo shooting fotografico natalizio della mattina fino alla cena.
+Sabato 19 dicembre la sede dell'Atletica si veste a festa: una giornata intera per scambiarsi gli auguri con soci, atleti e famiglie, dallo shooting fotografico natalizio della mattina fino alla cena.
 
 🎁 Per tutto il giorno c'è la **lotteria di Natale**, con premi donati dai nostri sponsor e dalle attività del quartiere.
 
@@ -41,4 +41,4 @@ Un angolo con albero, luci e decorazioni dove scattare una foto ricordo con la f
 
 ## Dove siamo
 
-Oasi Biancoverde, Via Reginaldo Giuliani 518, Firenze · [Apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)
+Sede Atletica Castello, Via Reginaldo Giuliani 518, Firenze · [Apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)

@@ -13,7 +13,7 @@ referenti:
     whatsapp: true
 ---
 
-Il campo da calcetto in erba sintetica dell'Atletica Castello si affitta tutto l'anno, per la partita tra amici o per un torneo: tribune, panchine, spogliatoi e docce, nel verde dell'Oasi Biancoverde.
+Il campo da calcetto in erba sintetica dell'Atletica Castello si affitta tutto l'anno, per la partita tra amici o per un torneo: tribune, panchine, spogliatoi e docce, nel verde del giardino.
 
 {{< sport-contatti titolo="Prenota il campo" >}}
 

@@ -18,7 +18,7 @@ turnstileSiteKey: ""
 
 ## Sabato 19 dicembre: il set fotografico di Natale all'Atletica Castello 📸
 
-Quest'anno all'Oasi Biancoverde allestiamo un **set fotografico a tema natalizio**: un angolo con albero,
+Quest'anno nel giardino dell'Atletica Castello allestiamo un **set fotografico a tema natalizio**: un angolo con albero,
 luci e decorazioni dove scattare una foto ricordo con la famiglia, i bambini, gli amici… e anche con gli amici a quattro zampe!
 
 Per evitare attese abbiamo organizzato la giornata in **turni da 20 minuti**:
@@ -33,7 +33,7 @@ Per informazioni chiamaci al [{{< icon "phone" >}} 353 4937251](tel:3534937251) 
 
 ## Dove siamo
 
-Società Atletica Castello – Oasi Biancoverde, Via Reginaldo Giuliani 518, Firenze
+Società Atletica Castello – Via Reginaldo Giuliani 518, Firenze
 
 [Apri in Google Maps](https://www.google.com/maps/search/?api=1&query=Via+Reginaldo+Giuliani+518+Firenze)
 

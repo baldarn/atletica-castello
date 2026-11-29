@@ -1,12 +1,12 @@
 ---
 title: "Il parco"
-description: "Le foto dell'Oasi Biancoverde: giardino, area giochi, area fitness, campi e tendostrutture dell'Atletica Castello."
+description: "Le foto della sede dell'Atletica Castello: giardino, area giochi, area fitness, campi e tendostrutture dell'Atletica Castello."
 showDate: false
 showReadingTime: false
 showRelatedContent: false
 ---
 
-L'Oasi Biancoverde è il giardino dell'Atletica Castello, in fondo al Viottolone della Villa Reale di Castello: un parco aperto a tutti negli [orari di apertura](/#orari-del-bar), con spazi per i più piccoli, per i ragazzi e per chi vuole fare sport.
+Il giardino dell'Atletica Castello si trova in fondo al Viottolone della Villa Reale di Castello: un parco aperto a tutti negli [orari di apertura](/#orari-del-bar), con spazi per i più piccoli, per i ragazzi e per chi vuole fare sport.
 
 ## Il giardino
 

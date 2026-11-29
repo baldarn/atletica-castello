@@ -22,7 +22,7 @@ community:
 
 # Canali social generali (le sezioni sportive hanno i loro nella pagina Sport).
 #   @castellochannel             → canale ufficiale dell'Atletica Castello (tutte le sezioni)
-#   @atleticacastello.biancoverde → sede, giardino ed eventi all'Oasi Biancoverde
+#   @atleticacastello.biancoverde → sede, giardino ed eventi nella sede
 #   @atleticacastello_bar         → bar dell'Atletica Castello
 social:
   - nome: "Castello Channel"

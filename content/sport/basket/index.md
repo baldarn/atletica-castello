@@ -34,4 +34,4 @@ Il basket all'Atletica Castello: due squadre, ognuna con i suoi campionati, alle
 
 {{< basket-sezione n=1 >}}
 
-Nel giardino dell'Oasi Biancoverde c'è anche un campo da basket libero, aperto negli orari del giardino.
+Nel giardino della sede c'è anche un campo da basket libero, aperto negli orari del giardino.
