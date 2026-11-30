@@ -12,7 +12,7 @@ sharingLinks: ["whatsapp", "facebook", "telegram", "email"]
 
 ## Sabato 19 dicembre: la cena di Natale all'Atletica Castello 🎄
 
-A chiudere la giornata della [Festa di Natale](/eventi/festa-natale/) c'è la **cena di Natale**, tutti insieme all'Oasi Biancoverde:
+A chiudere la giornata della [Festa di Natale](/eventi/festa-natale/) c'è la **cena di Natale**, tutti insieme nella nostra sede:
 
 - 🍽️ **ore 19.30, Tendone 1:** cena di Natale per grandi e piccini
 - 🪄 **dalle 20 alle 22:** animazione per i più piccoli con **Maga Nuvola**

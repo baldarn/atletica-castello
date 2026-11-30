@@ -1,7 +1,7 @@
 ---
 title: "Festa Biancoverde"
-description: "La Festa Biancoverde dell'Atletica Castello: due settimane di sport, cultura e spettacolo all'Oasi Biancoverde. Programma e resoconto della 37ª edizione, 13–28 giugno 2026."
-summary: "Sport, cultura e spettacolo: due settimane di festa all'Oasi Biancoverde. La 37ª edizione dal 13 al 28 giugno 2026."
+description: "La Festa Biancoverde dell'Atletica Castello: due settimane di sport, cultura e spettacolo nella sede dell'Atletica Castello. Programma e resoconto della 37ª edizione, 13–28 giugno 2026."
+summary: "Sport, cultura e spettacolo: due settimane di festa nel nostro giardino. La 37ª edizione dal 13 al 28 giugno 2026."
 weight: 10
 showDate: false
 showReadingTime: false
@@ -76,7 +76,7 @@ programma:
       - {ora: "21.00", tipo: spettacolo, luogo: Palco bar, titolo: "Antefatti", dettaglio: "Spettacolo teatrale comico della compagnia Stage Kabiria, da una nuova visione di Andrea Bruni"}
 ---
 
-La Festa Biancoverde è l'appuntamento con cui ogni estate l'Atletica Castello apre l'Oasi Biancoverde a tutto il quartiere: **sport, cultura e spettacolo**, con musica dal vivo al bar dell'Atletica, incontri, serate per famiglie e le esibizioni delle nostre sezioni sportive.
+La Festa Biancoverde è l'appuntamento con cui ogni estate l'Atletica Castello apre il suo giardino a tutto il quartiere: **sport, cultura e spettacolo**, con musica dal vivo al bar dell'Atletica, incontri, serate per famiglie e le esibizioni delle nostre sezioni sportive.
 
 ## La 37ª edizione · 13–28 giugno 2026
 
